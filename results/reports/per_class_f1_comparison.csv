@@ -1,0 +1,11 @@
+ClassName,Custom CNN,MobileNetV2,Selisih (MNV2 - CNN)
+AnnualCrop,0.9666,0.9627,-0.0038
+Forest,0.9836,0.9804,-0.0032
+HerbaceousVegetation,0.9589,0.939,-0.02
+Highway,0.9535,0.8994,-0.0542
+Industrial,0.9679,0.9667,-0.0011
+Pasture,0.9521,0.9369,-0.0152
+PermanentCrop,0.9619,0.9222,-0.0398
+Residential,0.9868,0.9934,0.0065
+River,0.959,0.9304,-0.0286
+SeaLake,0.9933,0.9865,-0.0068

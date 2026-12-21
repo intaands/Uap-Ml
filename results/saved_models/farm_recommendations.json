@@ -1,0 +1,42 @@
+{
+  "AnnualCrop": {
+    "kategori": "Pertanian Aktif",
+    "rekomendasi": "Cocok untuk tanaman pangan semusim (padi, jagung, gandum); pantau rotasi tanam dan kebutuhan irigasi."
+  },
+  "PermanentCrop": {
+    "kategori": "Perkebunan / Lahan Tahunan",
+    "rekomendasi": "Area kebun buah/perkebunan; jaga kelembapan tanah dan pemangkasan kanopi berkala."
+  },
+  "Pasture": {
+    "kategori": "Peternakan / Padang Rumput",
+    "rekomendasi": "Ideal untuk penggembalaan ternak; terapkan rotasi penggembalaan agar tidak terjadi overgrazing."
+  },
+  "HerbaceousVegetation": {
+    "kategori": "Vegetasi Alami / Lahan Potensial",
+    "rekomendasi": "Lahan semak/rumput alami; berpotensi sebagai zona penyangga ekologi atau perluasan lahan terkontrol."
+  },
+  "Forest": {
+    "kategori": "Hutan / Konservasi",
+    "rekomendasi": "Pertahankan sebagai kawasan lindung untuk menjaga cadangan air tanah dan iklim mikro pertanian."
+  },
+  "River": {
+    "kategori": "Sumber Air / Irigasi",
+    "rekomendasi": "Sumber utama irigasi pertanian; lindungi sempadan sungai dari limbah pupuk dan erosi."
+  },
+  "SeaLake": {
+    "kategori": "Badan Air / Danau",
+    "rekomendasi": "Zona tangkapan air; perhatikan potensi salinitas atau konservasi ekosistem perairan."
+  },
+  "Residential": {
+    "kategori": "Permukiman",
+    "rekomendasi": "Kawasan hunian; perlu pemantauan agar tidak mengonversi lahan pertanian produktif di sekitarnya."
+  },
+  "Industrial": {
+    "kategori": "Kawasan Industri",
+    "rekomendasi": "Area industri; perhatikan potensi dampak polusi udara/air terhadap lahan pertanian terdekat."
+  },
+  "Highway": {
+    "kategori": "Infrastruktur Transportasi",
+    "rekomendasi": "Akses distribusi logistik hasil panen menuju pasar atau gudang penyimpanan."
+  }
+}

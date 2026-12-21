@@ -1,0 +1,111 @@
+{
+  "dataset_url": "https://www.kaggle.com/datasets/apollo2506/eurosat-dataset",
+  "dataset": "apollo2506/eurosat-dataset",
+  "storage_mode": "Google Drive (/content/drive/MyDrive/UAP_EuroSAT_Farm)",
+  "num_classes": 10,
+  "img_size": [
+    96,
+    96
+  ],
+  "splits": {
+    "train": 18900,
+    "validation": 5400,
+    "test": 2700
+  },
+  "naive_baseline": {
+    "accuracy": 0.1111,
+    "macro_f1": 0.02
+  },
+  "models": [
+    {
+      "Model": "Custom CNN",
+      "Test Accuracy": 0.9696,
+      "Acc 95% CI": "[0.9633, 0.9758]",
+      "Precision (Macro)": 0.9694,
+      "Recall (Macro)": 0.9676,
+      "F1-Score (Macro)": 0.9684,
+      "F1 95% CI": "[0.9617, 0.9748]",
+      "F1-Score (Weighted)": 0.9695,
+      "Total Params": 652650,
+      "Model Size (MB)": 7.59,
+      "Train Time (s)": 1183.7,
+      "Inference (ms/img)": 3.31
+    },
+    {
+      "Model": "MobileNetV2",
+      "Test Accuracy": 0.9541,
+      "Acc 95% CI": "[0.9467, 0.9613]",
+      "Precision (Macro)": 0.9512,
+      "Recall (Macro)": 0.9529,
+      "F1-Score (Macro)": 0.9518,
+      "F1 95% CI": "[0.9439, 0.9592]",
+      "F1-Score (Weighted)": 0.9539,
+      "Total Params": 2588490,
+      "Model Size (MB)": 26.13,
+      "Train Time (s)": 1223.0,
+      "Inference (ms/img)": 7.58
+    }
+  ],
+  "per_class_f1": [
+    {
+      "ClassName": "AnnualCrop",
+      "Custom CNN": 0.9666,
+      "MobileNetV2": 0.9627,
+      "Selisih (MNV2 - CNN)": -0.0038
+    },
+    {
+      "ClassName": "Forest",
+      "Custom CNN": 0.9836,
+      "MobileNetV2": 0.9804,
+      "Selisih (MNV2 - CNN)": -0.0032
+    },
+    {
+      "ClassName": "HerbaceousVegetation",
+      "Custom CNN": 0.9589,
+      "MobileNetV2": 0.939,
+      "Selisih (MNV2 - CNN)": -0.02
+    },
+    {
+      "ClassName": "Highway",
+      "Custom CNN": 0.9535,
+      "MobileNetV2": 0.8994,
+      "Selisih (MNV2 - CNN)": -0.0542
+    },
+    {
+      "ClassName": "Industrial",
+      "Custom CNN": 0.9679,
+      "MobileNetV2": 0.9667,
+      "Selisih (MNV2 - CNN)": -0.0011
+    },
+    {
+      "ClassName": "Pasture",
+      "Custom CNN": 0.9521,
+      "MobileNetV2": 0.9369,
+      "Selisih (MNV2 - CNN)": -0.0152
+    },
+    {
+      "ClassName": "PermanentCrop",
+      "Custom CNN": 0.9619,
+      "MobileNetV2": 0.9222,
+      "Selisih (MNV2 - CNN)": -0.0398
+    },
+    {
+      "ClassName": "Residential",
+      "Custom CNN": 0.9868,
+      "MobileNetV2": 0.9934,
+      "Selisih (MNV2 - CNN)": 0.0065
+    },
+    {
+      "ClassName": "River",
+      "Custom CNN": 0.959,
+      "MobileNetV2": 0.9304,
+      "Selisih (MNV2 - CNN)": -0.0286
+    },
+    {
+      "ClassName": "SeaLake",
+      "Custom CNN": 0.9933,
+      "MobileNetV2": 0.9865,
+      "Selisih (MNV2 - CNN)": -0.0068
+    }
+  ]
+}

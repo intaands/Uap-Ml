@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroSat AI — Pemantauan Lahan Satelit EuroSAT (CNN &amp; MobileNetV2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="dashboard-frame">
+    <!-- LEFT VERTICAL ICON SIDEBAR -->
+    <aside class="icon-sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-top">
+        <div class="brand-mark" title="AgroSat AI — EuroSAT Smart Farm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13 2L4 13h7l-1 9 10-12h-7l0-8z" fill="#136f45" />
+            <path d="M13 2L13 10h7L10 22" fill="#52b765" opacity="0.55" />
+          </svg>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="side-nav-btn tab-btn active" data-tab="tab-predict" title="Peta &amp; Klasifikasi Lahan" aria-label="Klasifikasi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </button>
+
+          <button type="button" class="side-nav-btn" id="side-upload-btn" title="Unggah Citra Satelit" aria-label="Unggah Citra">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-9" />
+              <path d="M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z" />
+              <path d="M12 13c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z" />
+            </svg>
+          </button>
+
+          <button type="button" class="side-nav-btn tab-btn" data-tab="tab-eval" title="Perbandingan Model &amp; Evaluasi" aria-label="Evaluasi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+          </button>
+
+          <button type="button" class="side-nav-btn" id="side-gradcam-btn" title="Fokus Grad-CAM" aria-label="Grad-CAM">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+              <line x1="9" y1="3" x2="9" y2="18" />
+              <line x1="15" y1="6" x2="15" y2="21" />
+            </svg>
+          </button>
+
+          <button type="button" class="side-nav-btn tab-btn" data-tab="tab-about" title="Metodologi &amp; Info Modul" aria-label="Metodologi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="side-nav-btn" data-jump-tab="tab-about" title="Tentang Dataset &amp; Model" aria-label="Info">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </button>
+        <div class="avatar-badge" title="Smart Farm EuroSAT">SF</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT + RIGHT TELEMETRY PANEL -->
+    <div class="workspace-shell">
+      <!-- TAB 1: PETA SATELIT, KLASIFIKASI & MONITORING -->
+      <section id="tab-predict" class="tab-panel active">
+        <div class="main-split-grid">
+          <!-- CENTER COLUMN -->
+          <div class="center-column">
+            <!-- HERO SATELLITE MAP & GRAD-CAM CANVAS -->
+            <div class="map-hero-card" id="dropzone" tabindex="0">
+              <input type="file" id="file-input" accept="image/png,image/jpeg,image/jpg" hidden />
+
+              <!-- Default Aerial Farmland Backdrop (Visible before upload) -->
+              <div class="map-backdrop" id="map-backdrop">
+                <svg class="aerial-svg" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fieldA" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#87a93b" />
+                      <stop offset="100%" stop-color="#5d8428" />
+                    </linearGradient>
+                    <linearGradient id="fieldB" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#4e7929" />
+                      <stop offset="100%" stop-color="#7fa43c" />
+                    </linearGradient>
+                    <linearGradient id="fieldC" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2c5f2d" />
+                      <stop offset="100%" stop-color="#497d36" />
+                    </linearGradient>
+                    <radialGradient id="thermalGlow1" cx="50%" cy="45%" r="48%">
+                      <stop offset="0%" stop-color="#f95716" stop-opacity="0.88" />
+                      <stop offset="52%" stop-color="#f59e0b" stop-opacity="0.48" />
+                      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="thermalGlow2" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.72" />
+                      <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+                    </radialGradient>
+                    <pattern id="cropRows" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+                      <line x1="0" y1="0" x2="0" y2="14" stroke="rgba(255,255,255,0.08)" stroke-width="3" />
+                    </pattern>
+                  </defs>
+
+                  <rect width="900" height="460" fill="#4f772d" />
+                  <polygon points="0,0 380,0 260,210 0,180" fill="url(#fieldA)" />
+                  <polygon points="390,0 900,0 900,190 540,140 275,205" fill="url(#fieldB)" />
+                  <polygon points="0,190 250,220 120,460 0,460" fill="#6d9333" />
+                  <polygon points="560,150 900,200 900,460 470,460" fill="url(#fieldC)" />
+                  <rect width="900" height="460" fill="url(#cropRows)" />
+
+                  <!-- Parcel paths / irrigation ridges -->
+                  <path d="M0,185 L265,212 L555,145 L900,196" fill="none" stroke="#99b664" stroke-width="5" opacity="0.7" />
+                  <path d="M265,212 L115,460" fill="none" stroke="#99b664" stroke-width="5" opacity="0.7" />
+                  <path d="M555,145 L465,460" fill="none" stroke="#85a654" stroke-width="4" opacity="0.7" />
+
+                  <!-- Highlighted Active Farm Zone -->
+                  <path id="active-parcel" d="M135,280 C165,215 290,155 445,150 C520,148 565,180 545,255 C525,335 455,410 330,420 C210,430 110,360 135,280 Z"
+                        fill="#5b842b" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.95" />
+                  <ellipse cx="365" cy="245" rx="145" ry="95" fill="url(#thermalGlow1)" />
+                  <ellipse cx="220" cy="365" rx="75" ry="52" fill="url(#thermalGlow2)" />
+                </svg>
+
+                <div class="parcel-center-label" id="parcel-center-label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22v-9" />
+                    <path d="M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z" />
+                    <path d="M12 13c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z" />
+                  </svg>
+                  <span class="parcel-title" id="map-zone-title">Zone EuroSAT</span>
+                  <span class="parcel-sub" id="map-zone-sub">Seret citra ke sini atau klik Unggah Citra</span>
+                </div>
+              </div>
+
+              <!-- Uploaded Satellite / Grad-CAM Active Layer -->
+              <img id="map-active-img" class="map-active-img" src="" alt="Citra Satelit &amp; Grad-CAM" />
+
+              <!-- Top Floating Bar on Map -->
+              <div class="map-top-bar">
+                <div class="map-status-pill" id="map-layer-badge">
+                  <span class="status-dot"></span>
+                  <span id="preview-name">Pratinjau Zona Lahan</span>
+                  <span class="sep">&bull;</span>
+                  <span id="preview-info">Siap dianalisis</span>
+                </div>
+
+                <div class="map-top-actions">
+                  <select id="model-select" class="map-select-pill" aria-label="Mode Analisis Model">
+                    <option value="both" selected>CNN &amp; MobileNetV2</option>
+                    <option value="cnn">Custom CNN Saja</option>
+                    <option value="mobilenetv2">MobileNetV2 Saja</option>
+                  </select>
+                  <button type="button" class="map-pill-btn" id="quick-upload-btn">Unggah Citra</button>
+                  <button type="button" class="map-pill-btn primary" id="predict-btn" disabled>Analisis</button>
+                </div>
+              </div>
+
+              <!-- Loader Overlay -->
+              <div id="loader" class="map-loader">
+                <div class="spinner"></div>
+                <span>Menjalankan inferensi CNN &amp; MobileNetV2 + Grad-CAM...</span>
+              </div>
+
+              <!-- Floating Dark Glassmorphic Inspection Card (Matches North Field A1 HUD) -->
+              <div class="hud-card" id="hud-card">
+                <div class="hud-head">
+                  <div>
+                    <div class="hud-title" id="hud-class-name">Custom CNN</div>
+                    <div class="hud-subtitle" id="hud-subtitle">EuroSAT Land Cover &bull; 96&times;96</div>
+                  </div>
+                  <button type="button" class="hud-close-btn" id="hud-toggle-btn" title="Sembunyikan/Tampilkan Kartu" aria-label="Tutup">&times;</button>
+                </div>
+
+                <div class="hud-gauge-wrap">
+                  <svg class="hud-arc-svg" viewBox="0 0 220 126" aria-label="Skor Akurasi / Confidence">
+                    <g id="hud-arc-dots"></g>
+                  </svg>
+                  <div class="hud-gauge-center">
+                    <div class="hud-score" id="hud-score">96.96%</div>
+                    <div class="hud-score-label" id="hud-score-label">Test Accuracy</div>
+                  </div>
+                </div>
+
+                <div class="hud-tri-stats">
+                  <div>
+                    <strong id="hud-stat-1">96.96%</strong>
+                    <span>CNN</span>
+                  </div>
+                  <div>
+                    <strong id="hud-stat-2">95.41%</strong>
+                    <span>MNV2</span>
+                  </div>
+                  <div>
+                    <strong id="hud-stat-3">3.31 ms</strong>
+                    <span>Latency</span>
+                  </div>
+                </div>
+
+                <div class="hud-meta-list">
+                  <div class="hud-meta-row">
+                    <span>Kesepakatan Model</span>
+                    <strong id="hud-agreement">Siap Uji</strong>
+                  </div>
+                  <div class="hud-meta-row">
+                    <span>Kategori Farm</span>
+                    <strong id="hud-farm-cat">Smart Farming</strong>
+                  </div>
+                  <div class="hud-meta-row">
+                    <span>Engine Status</span>
+                    <strong class="hud-active-status"><span class="live-dot"></span> Active</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom-Left Thumbnail Switcher (Original / Grad-CAM CNN / Grad-CAM MNV2) -->
+              <div class="map-thumb-bar" id="map-thumb-bar">
+                <button type="button" class="map-thumb active" id="thumb-original" data-layer="original" title="Citra Input Asli">
+                  <img id="preview-img" src="" alt="Input" />
+                  <span class="thumb-placeholder">96&times;96</span>
+                  <span class="thumb-tag">Input</span>
+                </button>
+              </div>
+
+              <!-- Bottom-Right Map Controls -->
+              <div class="map-zoom-controls">
+                <button type="button" class="zoom-btn" id="zoom-reset-btn" title="Reset Zoom">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+                </button>
+                <button type="button" class="zoom-btn" id="zoom-in-btn" title="Perbesar">+</button>
+                <button type="button" class="zoom-btn" id="zoom-out-btn" title="Perkecil">&minus;</button>
+                <button type="button" class="zoom-btn" id="hud-restore-btn" title="Tampilkan Kartu Skor">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- SAMPLES / FARM ADVISORY & GRAD-CAM STRIP -->
+            <div class="samples-strip card" id="samples-section" style="display: none;">
+              <div class="strip-head">
+                <strong>Sampel Uji Cepat Satelit:</strong>
+                <div id="sample-chips" class="sample-chips"></div>
+              </div>
+            </div>
+
+            <!-- DYNAMIC PREDICTION DETAILS (Farm Advisory + Probabilities + Grad-CAM Cards) -->
+            <div id="results-stack" class="results-stack">
+              <div class="card advisory-card">
+                <div id="agreement-banner" class="agreement-banner agree">
+                  <span id="agreement-text">Kedua model sepakat</span>
+                  <span id="agreement-sub" class="agreement-sub"></span>
+                </div>
+
+                <div id="farm-advisory" class="farm-advisory">
+                  <div class="farm-advisory-head">
+                    <strong id="farm-title">Rekomendasi Pengelolaan Lahan (Tema Farm)</strong>
+                    <span id="farm-category" class="farm-cat-badge">-</span>
+                  </div>
+                  <p id="farm-desc"></p>
+                </div>
+
+                <div id="model-cards-grid" class="model-cards-grid"></div>
+
+                <div class="gradcam-block">
+                  <div class="gradcam-block-head">
+                    <strong>Explainable AI (Grad-CAM Heatmap)</strong>
+                    <span>Klik gambar di peta atau kartu di bawah untuk inspeksi</span>
+                  </div>
+                  <div id="gradcam-grid" class="gradcam-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BOTTOM MONITORING TABLE CARD (Matches Field Monitoring Overview) -->
+            <div class="card overview-table-card">
+              <div class="overview-head">
+                <div>
+                  <h2 id="overview-title">Land Cover Monitoring Overview</h2>
+                </div>
+                <div class="overview-actions">
+                  <span class="date-pill">EuroSAT &bull; 2.700 Test</span>
+                  <select id="table-filter" class="filter-pill" aria-label="Filter Kelas">
+                    <option value="all">Semua Kelas</option>
+                    <option value="farm">Fokus Farm</option>
+                    <option value="infra">Lingkungan &amp; Infra</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="monitoring-table" id="monitoring-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 36px;"><span class="check-box checked">&#10003;</span></th>
+                      <th>Kelas / Zona Lahan</th>
+                      <th>Kategori Farm</th>
+                      <th>Status</th>
+                      <th>Custom CNN</th>
+                      <th>MobileNetV2</th>
+                      <th>Selisih</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monitoring-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT TELEMETRY COLUMN -->
+          <aside class="right-column">
+            <!-- Search Bar -->
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="class-search" placeholder="Cari kelas lahan (mis. AnnualCrop, Forest)..." />
+            </div>
+
+            <!-- Weather-Style Model Hero Summary Card -->
+            <div class="card summary-hero-card">
+              <div class="summary-loc">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Sentinel-2 EuroSAT, Smart Farm AI</span>
+              </div>
+
+              <div class="summary-main-row">
+                <div class="big-accuracy" id="hero-cnn-acc">96.96%</div>
+                <div class="summary-right-meta">
+                  <div class="summary-badge-title">Custom CNN</div>
+                  <div class="summary-sub-time">27.000 Citra &bull; 10 Kelas</div>
+                </div>
+              </div>
+
+              <div class="mini-telemetry-grid">
+                <div class="mini-tel-box">
+                  <span class="tel-label">Macro F1</span>
+                  <strong class="tel-val" id="hero-cnn-f1">0.9684</strong>
+                </div>
+                <div class="mini-tel-box">
+                  <span class="tel-label">MNV2 Acc</span>
+                  <strong class="tel-val" id="hero-mnv2-acc">95.41%</strong>
+                </div>
+                <div class="mini-tel-box">
+                  <span class="tel-label">Inferensi</span>
+                  <strong class="tel-val" id="hero-cnn-lat">3.31ms</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resource Monitoring Donut Card -->
+            <div class="card resource-card">
+              <div class="card-header-row">
+                <h3>Class F1 Distribution</h3>
+                <button type="button" class="arrow-chip-btn" data-jump-tab="tab-eval" title="Buka Evaluasi Lengkap">&#8599;</button>
+              </div>
+
+              <div class="seg-tabs" id="donut-seg-tabs">
+                <button type="button" class="seg-btn active" data-model-view="cnn">CNN</button>
+                <button type="button" class="seg-btn" data-model-view="mnv2">MobileNetV2</button>
+                <button type="button" class="seg-btn" data-model-view="farm">Farm Focus</button>
+              </div>
+
+              <div class="resource-body">
+                <ul class="resource-legend" id="resource-legend"></ul>
+                <div class="donut-container">
+                  <svg class="multi-donut-svg" viewBox="0 0 130 130" id="multi-donut-svg"></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Performance Style Green Heatmap Matrix -->
+            <div class="card heatmap-card">
+              <div class="card-header-row">
+                <h3>Per-Class F1 Matrix</h3>
+                <button type="button" class="arrow-chip-btn" data-jump-tab="tab-eval" title="Lihat Semua Plot">&#8599;</button>
+              </div>
+              <div class="f1-heatmap-grid" id="f1-heatmap-grid"></div>
+              <div class="heatmap-legend">
+                <span>Less</span>
+                <i class="l1"></i>
+                <i class="l2"></i>
+                <i class="l3"></i>
+                <i class="l4"></i>
+                <i class="l5"></i>
+                <span>More</span>
+              </div>
+            </div>
+
+            <!-- Bottom Analytics Performance Card -->
+            <div class="card analytics-mini-card">
+              <div class="card-header-row">
+                <h3>Model Footprint</h3>
+                <button type="button" class="arrow-chip-btn" data-jump-tab="tab-about" title="Metodologi">&#8599;</button>
+              </div>
+              <div class="footprint-legend">
+                <span><i class="sq s1"></i> Custom CNN (7.59 MB)</span>
+                <span><i class="sq s2"></i> MobileNetV2 (26.13 MB)</span>
+              </div>
+              <div class="footprint-bars">
+                <div class="fp-row">
+                  <span>Params</span>
+                  <div class="fp-track"><div class="fp-fill dark" style="width: 25%"></div></div>
+                  <strong>652K</strong>
+                </div>
+                <div class="fp-row">
+                  <span>MNV2</span>
+                  <div class="fp-track"><div class="fp-fill green" style="width: 100%"></div></div>
+                  <strong>2.58M</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: EVALUASI & PERBANDINGAN MODEL -->
+      <section id="tab-eval" class="tab-panel">
+        <div class="eval-header-bar card">
+          <div>
+            <h2>Evaluasi &amp; Perbandingan Model (Test Set: 2.700 Citra)</h2>
+            <p class="muted-text">Perbandingan objektif Custom CNN vs. MobileNetV2 dengan 95% Bootstrap Confidence Interval serta grafik evaluasi lengkap.</p>
+          </div>
+          <button type="button" class="map-pill-btn primary" data-jump-tab="tab-predict">&larr; Kembali ke Peta Lahan</button>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="card table-card">
+          <h3>Tabel Perbandingan Metrik Evaluasi</h3>
+          <div class="table-wrap">
+            <table class="monitoring-table" id="metrics-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Test Accuracy</th>
+                  <th>Acc 95% CI</th>
+                  <th>Precision (Macro)</th>
+                  <th>Recall (Macro)</th>
+                  <th>F1-Score (Macro)</th>
+                  <th>Total Params</th>
+                  <th>Model Size</th>
+                  <th>Train Time</th>
+                  <th>Inference</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <h3>Perbandingan F1-Score per Kelas Tutupan Lahan</h3>
+          <div class="table-wrap">
+            <table class="monitoring-table" id="f1-class-table">
+              <thead>
+                <tr>
+                  <th>Kelas Tutupan Lahan</th>
+                  <th>Custom CNN F1</th>
+                  <th>MobileNetV2 F1</th>
+                  <th>Selisih (MNV2 - CNN)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="plots-gallery" id="plots-gallery"></div>
+      </section>
+
+      <!-- TAB 3: METODOLOGI & INFO MODUL -->
+      <section id="tab-about" class="tab-panel">
+        <div class="eval-header-bar card">
+          <div>
+            <h2>Metodologi &amp; Informasi Modul</h2>
+            <p class="muted-text">Final Exam Machine Learning (UMM Informatics Laboratory) &mdash; Klasifikasi Citra Tutupan Lahan Satelit Bertema Farm.</p>
+          </div>
+          <button type="button" class="map-pill-btn primary" data-jump-tab="tab-predict">&larr; Kembali ke Peta Lahan</button>
+        </div>
+
+        <div class="method-grid">
+          <div class="card method-card">
+            <span class="method-pill">01 &bull; Dataset</span>
+            <h3>Dataset &amp; Kepatuhan Modul</h3>
+            <ul class="method-list">
+              <li><strong>Sumber:</strong> Kaggle EuroSAT RGB (<code>apollo2506/eurosat-dataset</code>).</li>
+              <li><strong>Total Data:</strong> 27.000 citra Sentinel-2 (64 &times; 64 &times; 3), 10 kelas tutupan lahan.</li>
+              <li><strong>Split Dataset:</strong> 18.900 Train / 5.400 Validation / 2.700 Test (0 overlap / bebas kebocoran data).</li>
+              <li><strong>Augmentasi:</strong> <em>On-the-fly</em> (<code>RandomFlip</code>, <code>RandomRotation</code>, <code>RandomContrast</code>) hanya pada data latih dalam batas rasio &le; 1:4.</li>
+            </ul>
+          </div>
+
+          <div class="card method-card">
+            <span class="method-pill">02 &bull; Arsitektur</span>
+            <h3>Custom CNN vs. MobileNetV2</h3>
+            <ul class="method-list">
+              <li><strong>Custom CNN:</strong> 4 blok konvolusi (32&rarr;64&rarr;128&rarr;256 filter) + <code>BatchNormalization</code> + <code>MaxPooling2D</code> + <code>Dropout</code> + <code>GlobalAveragePooling2D</code> (652.650 parameter, 7.59 MB).</li>
+              <li><strong>MobileNetV2:</strong> <em>Transfer Learning</em> ImageNet dalam 2 fase: <em>Feature Extraction</em> (backbone beku) dilanjutkan <em>Fine-Tuning</em> 45 layer teratas (2.588.490 parameter, 26.13 MB).</li>
+              <li><strong>Naive Baseline:</strong> 11.11% Accuracy (Macro F1: 0.0200).</li>
+            </ul>
+          </div>
+
+          <div class="card method-card">
+            <span class="method-pill">03 &bull; Temuan Utama</span>
+            <h3>Performa &amp; Efisiensi Web</h3>
+            <ul class="method-list">
+              <li><strong>Custom CNN unggul signifikan:</strong> 96.96% Accuracy (95% CI [96.33%, 97.58%]) dibanding MobileNetV2 95.41% (95% CI [94.67%, 96.13%]).</li>
+              <li><strong>Efisiensi Deployment:</strong> Custom CNN 3.4&times; lebih kecil (7.59 MB vs. 26.13 MB) dan 2.3&times; lebih cepat saat inferensi (3.31 ms vs. 7.58 ms/citra).</li>
+              <li><strong>Explainable AI:</strong> Dilengkapi peta panas <strong>Grad-CAM</strong> untuk menyoroti area lahan yang memengaruhi prediksi model.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Hidden empty-state hook for graceful error reset -->
+  <div id="empty-state" style="display: none;"></div>
+
+  <div id="img-modal" class="modal" onclick="this.classList.remove('open')">
+    <img id="modal-img" src="" alt="Grafik Evaluasi" />
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
