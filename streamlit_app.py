@@ -813,12 +813,22 @@ def main():
 
     # 4. Interactive Clickable Feature Cards & Footer at the bottom
     st.markdown("### ✨ Akses Cepat Fitur")
+    is_cnn_active = section == "predict" and st.session_state["model_mode"] == "Custom CNN Saja"
+    is_mnv2_active = section == "predict" and st.session_state["model_mode"] == "MobileNetV2 Saja"
+    is_farm_active = section == "classes"
+    is_eval_active = section == "eval"
+
     f_cols = st.columns(4)
     with f_cols[0]:
         with st.container(border=True):
             st.markdown("**⚡ Custom CNN (96.96%)**")
             st.caption("4-blok konvolusi ringan (~652K parameter) untuk inferensi cepat.")
-            if st.button("Gunakan Custom CNN ↗", key="feat_cnn", use_container_width=True):
+            if st.button(
+                "Gunakan Custom CNN ↗",
+                key="feat_cnn",
+                type="primary" if is_cnn_active else "secondary",
+                use_container_width=True,
+            ):
                 st.session_state["active_section"] = "predict"
                 st.session_state["model_mode"] = "Custom CNN Saja"
                 st.rerun()
@@ -826,7 +836,12 @@ def main():
         with st.container(border=True):
             st.markdown("**🔍 MobileNetV2 & Grad-CAM**")
             st.caption("Visualisasi fokus area citra secara interaktif dengan heatmap.")
-            if st.button("Gunakan MobileNetV2 ↗", key="feat_mnv2", type="primary", use_container_width=True):
+            if st.button(
+                "Gunakan MobileNetV2 ↗",
+                key="feat_mnv2",
+                type="primary" if is_mnv2_active else "secondary",
+                use_container_width=True,
+            ):
                 st.session_state["active_section"] = "predict"
                 st.session_state["model_mode"] = "MobileNetV2 Saja"
                 st.rerun()
@@ -834,14 +849,24 @@ def main():
         with st.container(border=True):
             st.markdown("**🌱 Smart Farm Advisory**")
             st.caption("Rekomendasi pengelolaan lahan pertanian, irigasi, dan konservasi.")
-            if st.button("Lihat 10 Kelas Lahan ↗", key="feat_farm", use_container_width=True):
+            if st.button(
+                "Lihat 10 Kelas Lahan ↗",
+                key="feat_farm",
+                type="primary" if is_farm_active else "secondary",
+                use_container_width=True,
+            ):
                 st.session_state["active_section"] = "classes"
                 st.rerun()
     with f_cols[3]:
         with st.container(border=True):
             st.markdown("**📊 Evaluasi Lengkap**")
             st.caption("Confusion Matrix, F1-Score per kelas, dan analisis EDA EuroSAT.")
-            if st.button("Buka Evaluasi Model ↗", key="feat_eval", use_container_width=True):
+            if st.button(
+                "Buka Evaluasi Model ↗",
+                key="feat_eval",
+                type="primary" if is_eval_active else "secondary",
+                use_container_width=True,
+            ):
                 st.session_state["active_section"] = "eval"
                 st.rerun()
 
