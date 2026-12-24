@@ -98,9 +98,13 @@ background-attachment: fixed !important;
 color: #111812 !important;
 }}
 .block-container {{
-padding-top: 0.9rem !important;
+padding-top: 4.2rem !important;
 padding-bottom: 0 !important;
 max-width: 1320px !important;
+}}
+header[data-testid="stHeader"] {{
+background: rgba(243, 249, 239, 0.85) !important;
+backdrop-filter: blur(8px) !important;
 }}
 section[data-testid="stSidebar"] {{
 background-color: #f4f9f0 !important;
