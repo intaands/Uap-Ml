@@ -36,15 +36,15 @@ DEFAULT_CLASS_NAMES = [
 ]
 
 PLOT_TITLES = {
-    "confusion_matrices_comparison.png": "Normalized Confusion Matrix (Custom CNN vs. MobileNetV2)",
-    "per_class_f1_comparison.png": "Perbandingan F1-Score per Kelas Tutupan Lahan",
-    "gradcam_comparison.png": "Visualisasi Grad-CAM pada Kelas Pertanian & Irigasi",
-    "cnn_learning_curves.png": "Kurva Pelatihan Model 1: Custom CNN",
-    "mobilenetv2_learning_curves.png": "Kurva Pelatihan Model 2: MobileNetV2",
-    "eda_class_distribution.png": "EDA: Distribusi Jumlah Citra per Kelas & Split",
-    "eda_sample_images.png": "EDA: Sampel Citra Sentinel-2 EuroSAT per Kelas",
-    "eda_rgb_distribution.png": "EDA: Distribusi Intensitas Kanal RGB",
-    "misclassified_samples.png": "Error Analysis: Sampel Kesalahan Prediksi",
+    "confusion_matrices_comparison.png": ("Normalized Confusion Matrix (Custom CNN vs. MobileNetV2)", "Evaluasi"),
+    "per_class_f1_comparison.png": ("Perbandingan F1-Score per Kelas Tutupan Lahan", "Evaluasi"),
+    "gradcam_comparison.png": ("Visualisasi Grad-CAM pada Kelas Pertanian & Irigasi", "Evaluasi"),
+    "cnn_learning_curves.png": ("Kurva Pelatihan Model 1: Custom CNN", "Evaluasi"),
+    "mobilenetv2_learning_curves.png": ("Kurva Pelatihan Model 2: MobileNetV2", "Evaluasi"),
+    "eda_class_distribution.png": ("EDA: Distribusi Jumlah Citra per Kelas & Split", "EDA"),
+    "eda_sample_images.png": ("EDA: Sampel Citra Sentinel-2 EuroSAT per Kelas", "EDA"),
+    "eda_rgb_distribution.png": ("EDA: Distribusi Intensitas Kanal RGB", "EDA"),
+    "misclassified_samples.png": ("Error Analysis: Sampel Kesalahan Prediksi", "Evaluasi"),
 }
 
 _KERAS_COMPAT_DROP_KEYS = {
@@ -56,51 +56,122 @@ _KERAS_COMPAT_DROP_KEYS = {
     "quantization_config",
 }
 
-FARMIO_CSS = """<link rel="preconnect" href="https://fonts.googleapis.com" />
+APP_CSS = """<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatSlow {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-6px); }
+}
+@keyframes pulseDot {
+0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.7); }
+50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(200, 241, 105, 0); }
+}
+@keyframes scanSweep {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(220%); }
+}
+@keyframes growBar {
+from { width: 0%; }
+}
 html, body, [class*="css"], .stApp {
 font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif !important;
-background-color: #ffffff !important;
+background-color: #fafcf9 !important;
+background-image: radial-gradient(#d7e4d1 1.1px, transparent 1.1px) !important;
+background-size: 26px 26px !important;
 color: #111812 !important;
 }
 .block-container {
-padding-top: 1.2rem !important;
+padding-top: 1rem !important;
 padding-bottom: 0 !important;
 max-width: 1320px !important;
 }
 section[data-testid="stSidebar"] {
-background-color: #f6f8f5 !important;
-border-right: 1px solid #e7ece4 !important;
+background-color: #f4f7f2 !important;
+border-right: 1px solid #e2eadf !important;
 }
 [data-testid="stVerticalBlockBorderWrapper"] {
-background-color: #f8faf7 !important;
-border: 1px solid #e7ece4 !important;
-border-radius: 20px !important;
+background-color: rgba(255, 255, 255, 0.94) !important;
+backdrop-filter: blur(8px);
+border: 1px solid #e2eadf !important;
+border-radius: 22px !important;
 padding: 18px 20px !important;
+box-shadow: 0 8px 24px rgba(17, 24, 18, 0.04) !important;
+transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+animation: fadeInUp 0.55s ease both;
 }
-.farmio-hero {
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+transform: translateY(-4px);
+box-shadow: 0 16px 34px rgba(19, 93, 59, 0.09) !important;
+border-color: #a3e635 !important;
+}
+/* Interactive Buttons */
+div.stButton > button {
+border-radius: 999px !important;
+font-weight: 700 !important;
+font-size: 0.86rem !important;
+padding: 0.52rem 1.2rem !important;
+border: 1px solid #dce6d8 !important;
+background: #ffffff !important;
+color: #111812 !important;
+transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+box-shadow: 0 2px 8px rgba(17, 24, 18, 0.04) !important;
+}
+div.stButton > button:hover {
+transform: translateY(-2px) scale(1.02) !important;
+border-color: #84cc16 !important;
+background: #f2fce2 !important;
+color: #111812 !important;
+box-shadow: 0 8px 20px rgba(132, 204, 22, 0.22) !important;
+}
+div.stButton > button[kind="primary"] {
+background: #c8f169 !important;
+color: #111812 !important;
+border: 1px solid #a3e635 !important;
+}
+div.stButton > button[kind="primary"]:hover {
+background: #b7ea47 !important;
+box-shadow: 0 10px 24px rgba(163, 230, 53, 0.35) !important;
+}
+/* Hero Satellite Farmland Banner */
+.sat-hero {
 position: relative;
-border-radius: 26px;
+border-radius: 28px;
 overflow: hidden;
-min-height: 360px;
-background: linear-gradient(135deg, #102a1c 0%, #1d4d2f 45%, #376d2b 100%);
+min-height: 350px;
+background: linear-gradient(135deg, #0b2216 0%, #164429 48%, #2e6b29 100%);
 color: #ffffff;
-padding: 24px 34px 34px 34px;
-margin-bottom: 28px;
+padding: 28px 34px;
+margin: 10px 0 22px 0;
 display: flex;
 flex-direction: column;
 justify-content: space-between;
-box-shadow: 0 18px 42px rgba(16, 42, 28, 0.14);
+box-shadow: 0 20px 46px rgba(11, 34, 22, 0.18);
+animation: fadeInUp 0.55s ease both;
 }
-.farmio-hero-bg {
+.sat-hero-svg {
 position: absolute;
 inset: 0;
-opacity: 0.36;
+width: 100%;
+height: 100%;
+opacity: 0.42;
 pointer-events: none;
 }
-.farmio-nav {
+.sat-scan-line {
+position: absolute;
+top: 0;
+bottom: 0;
+width: 35%;
+background: linear-gradient(90deg, transparent, rgba(200, 241, 105, 0.14), transparent);
+animation: scanSweep 6s linear infinite;
+pointer-events: none;
+}
+.sat-hero-top {
 position: relative;
 z-index: 2;
 display: flex;
@@ -108,74 +179,28 @@ align-items: center;
 justify-content: space-between;
 flex-wrap: wrap;
 gap: 12px;
-margin-bottom: 28px;
 }
-.farmio-brand {
-display: flex;
-align-items: center;
-gap: 10px;
-font-weight: 800;
-font-size: 1.15rem;
-letter-spacing: -0.02em;
-color: #ffffff;
-}
-.farmio-brand-icon {
-width: 34px;
-height: 34px;
-border-radius: 10px;
-background: #c8f169;
-color: #111812;
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 800;
-}
-.farmio-nav-pills {
-display: inline-flex;
-align-items: center;
-gap: 6px;
-background: rgba(255, 255, 255, 0.16);
-backdrop-filter: blur(10px);
-padding: 5px;
-border-radius: 999px;
-border: 1px solid rgba(255, 255, 255, 0.22);
-font-size: 0.82rem;
-font-weight: 600;
-}
-.farmio-pill-active {
-background: #c8f169;
-color: #111812;
-padding: 6px 14px;
-border-radius: 999px;
-}
-.farmio-pill-item {
-color: #f3f7f2;
-padding: 6px 12px;
-}
-.farmio-cta-dark {
-background: #111812;
-color: #ffffff;
-padding: 7px 14px 7px 16px;
-border-radius: 999px;
-font-size: 0.82rem;
-font-weight: 600;
+.sat-badge {
 display: inline-flex;
 align-items: center;
 gap: 8px;
+background: rgba(255, 255, 255, 0.14);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.24);
+padding: 6px 14px;
+border-radius: 999px;
+font-size: 0.8rem;
+font-weight: 600;
+color: #ffffff;
 }
-.farmio-cta-circle {
-width: 24px;
-height: 24px;
+.sat-dot {
+width: 8px;
+height: 8px;
 border-radius: 50%;
 background: #c8f169;
-color: #111812;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-font-weight: 800;
-font-size: 0.8rem;
+animation: pulseDot 2.2s infinite;
 }
-.farmio-hero-body {
+.sat-hero-body {
 position: relative;
 z-index: 2;
 display: flex;
@@ -183,154 +208,131 @@ align-items: flex-end;
 justify-content: space-between;
 flex-wrap: wrap;
 gap: 24px;
+margin-top: 22px;
 }
-.farmio-hero-left {
-max-width: 600px;
-}
-.farmio-hero-h1 {
+.sat-hero-h1 {
 font-size: 2.35rem;
 font-weight: 800;
 line-height: 1.12;
 letter-spacing: -0.03em;
 margin: 0 0 12px 0;
 color: #ffffff;
+max-width: 630px;
 }
-.farmio-hero-p {
+.sat-hero-p {
 font-size: 0.96rem;
-line-height: 1.55;
-color: rgba(255, 255, 255, 0.86);
-margin: 0 0 20px 0;
+line-height: 1.6;
+color: rgba(255, 255, 255, 0.88);
+margin: 0;
+max-width: 580px;
 }
-.farmio-btn-lime {
-display: inline-flex;
-align-items: center;
-gap: 10px;
+.sat-glass-card {
+background: rgba(11, 24, 16, 0.6);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(200, 241, 105, 0.35);
+border-radius: 20px;
+padding: 16px 20px;
+min-width: 250px;
+max-width: 300px;
+color: #ffffff;
+animation: floatSlow 4.5s ease-in-out infinite;
+}
+.sat-glass-tag {
+display: inline-block;
 background: #c8f169;
 color: #111812;
-font-weight: 700;
-font-size: 0.88rem;
-padding: 9px 10px 9px 18px;
-border-radius: 999px;
-}
-.farmio-btn-lime-circle {
-width: 26px;
-height: 26px;
-border-radius: 50%;
-background: #111812;
-color: #ffffff;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-font-size: 0.85rem;
-}
-.farmio-glass-card {
-background: rgba(17, 24, 18, 0.56);
-backdrop-filter: blur(12px);
-border: 1px solid rgba(255, 255, 255, 0.22);
-border-radius: 18px;
-padding: 16px 18px;
-min-width: 250px;
-max-width: 290px;
-color: #ffffff;
-}
-.farmio-glass-tag {
-display: inline-block;
-background: rgba(200, 241, 105, 0.2);
-color: #c8f169;
-font-size: 0.74rem;
-font-weight: 700;
+font-size: 0.72rem;
+font-weight: 800;
 padding: 3px 10px;
 border-radius: 999px;
 margin-bottom: 8px;
 }
-.farmio-intro-grid {
+/* Intro & Feature Cards */
+.intro-grid {
 display: grid;
 grid-template-columns: 1.1fr 1fr;
-gap: 28px;
+gap: 26px;
 align-items: center;
-margin: 10px 0 24px 0;
-padding: 8px 4px;
+margin: 12px 0 22px 0;
+animation: fadeInUp 0.65s ease both;
 }
-.farmio-section-title {
-font-size: 1.85rem;
-font-weight: 800;
-letter-spacing: -0.025em;
-line-height: 1.18;
-color: #111812;
-margin: 0 0 18px 0;
-}
-.farmio-stats-row {
+.stats-row {
 display: flex;
 gap: 28px;
 flex-wrap: wrap;
+margin-top: 14px;
 }
-.farmio-stat-num {
-font-size: 1.65rem;
+.stat-num {
+font-size: 1.7rem;
 font-weight: 800;
 color: #111812;
 line-height: 1.1;
 }
-.farmio-stat-label {
+.stat-label {
 font-size: 0.8rem;
-color: #5a655c;
-margin-top: 3px;
+color: #556358;
 }
-.farmio-features-grid {
+.features-grid {
 display: grid;
 grid-template-columns: repeat(4, 1fr);
 gap: 16px;
-margin-bottom: 26px;
+margin-bottom: 24px;
 }
-.farmio-feat-card {
-background: #f7f9f6;
-border: 1px solid #e7ece4;
-border-radius: 20px;
+.feat-card {
+background: rgba(255, 255, 255, 0.94);
+border: 1px solid #e2eadf;
+border-radius: 22px;
 padding: 20px;
-color: #111812;
+transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+animation: fadeInUp 0.7s ease both;
 }
-.farmio-feat-card.lime {
+.feat-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 16px 32px rgba(19, 93, 59, 0.1);
+border-color: #a3e635;
+}
+.feat-card.lime {
 background: #c8f169;
-border-color: #b7e352;
+border-color: #b2e246;
 }
-.farmio-feat-icon {
-width: 36px;
-height: 36px;
-border-radius: 10px;
-background: #ffffff;
+.feat-icon {
+width: 38px;
+height: 38px;
+border-radius: 12px;
+background: #f2f6ef;
 display: flex;
 align-items: center;
 justify-content: center;
-font-size: 1.1rem;
-margin-bottom: 14px;
-border: 1px solid #e7ece4;
+font-size: 1.15rem;
+margin-bottom: 12px;
 }
-.farmio-feat-card.lime .farmio-feat-icon {
-background: rgba(17, 24, 18, 0.08);
-border-color: transparent;
+.feat-card.lime .feat-icon {
+background: rgba(17, 24, 18, 0.1);
 }
-.farmio-feat-title {
+.feat-title {
 font-size: 1rem;
 font-weight: 700;
-margin-bottom: 6px;
 color: #111812;
+margin-bottom: 6px;
 }
-.farmio-feat-desc {
+.feat-desc {
 font-size: 0.84rem;
 line-height: 1.5;
 color: #4b564d;
 margin: 0;
 }
-.farmio-feat-card.lime .farmio-feat-desc {
-color: #1c2818;
+.feat-card.lime .feat-desc {
+color: #1b2717;
 }
-.farmio-advisory-card {
-background: #c8f169;
-border-radius: 20px;
+.advisory-card {
+background: linear-gradient(135deg, #c8f169 0%, #ddf89a 100%);
+border-radius: 22px;
 padding: 22px 24px;
 color: #111812;
-margin-bottom: 14px;
+box-shadow: 0 10px 26px rgba(163, 230, 53, 0.22);
+animation: fadeInUp 0.45s ease both;
 }
-.farmio-advisory-pill {
+.advisory-pill {
 display: inline-block;
 background: #111812;
 color: #c8f169;
@@ -361,162 +363,126 @@ overflow: hidden;
 .prob-fill {
 height: 100%;
 border-radius: 999px;
-background: linear-gradient(90deg, #111812, #84cc16);
+background: linear-gradient(90deg, #135d3b, #84cc16);
+animation: growBar 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 [data-testid="stFileUploader"] {
-background: #f8faf7;
-border: 1.5px dashed #84cc16;
-border-radius: 20px;
-padding: 12px 16px;
+background: rgba(255, 255, 255, 0.96);
+border: 2px dashed #84cc16;
+border-radius: 22px;
+padding: 14px 18px;
+transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.stTabs [data-baseweb="tab-list"] {
-gap: 8px;
-background: #f6f8f5;
-padding: 6px;
-border-radius: 999px;
-border: 1px solid #e7ece4;
-width: fit-content;
-margin-bottom: 14px;
+[data-testid="stFileUploader"]:hover {
+border-color: #135d3b;
+box-shadow: 0 10px 24px rgba(132, 204, 22, 0.14);
 }
-.stTabs [data-baseweb="tab"] {
-border-radius: 999px;
-padding: 8px 18px;
-font-weight: 600;
-color: #4b564d;
-}
-.stTabs [aria-selected="true"] {
-background-color: #c8f169 !important;
-color: #111812 !important;
-}
-.farmio-footer {
+.sat-footer {
 background: #111812;
 color: #ffffff;
 border-radius: 24px 24px 0 0;
-padding: 28px 32px;
-margin-top: 36px;
+padding: 26px 32px;
+margin-top: 34px;
 display: flex;
 justify-content: space-between;
 align-items: center;
 flex-wrap: wrap;
 gap: 16px;
 }
-.farmio-footer-sub {
-color: #9ca89e;
-font-size: 0.84rem;
-margin-top: 4px;
+@media (max-width: 960px) {
+.intro-grid, .features-grid {
+grid-template-columns: repeat(2, 1fr) !important;
 }
-@media (max-width: 900px) {
-.farmio-intro-grid, .farmio-features-grid {
+}
+@media (max-width: 640px) {
+.intro-grid, .features-grid {
 grid-template-columns: 1fr !important;
 }
-.farmio-hero-h1 {
-font-size: 1.7rem !important;
+.sat-hero {
+padding: 20px;
+min-height: 290px;
+}
+.sat-hero-h1 {
+font-size: 1.6rem !important;
 }
 }
 </style>"""
 
-HERO_HTML = """<div class="farmio-hero">
-<svg class="farmio-hero-bg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+HERO_HTML = """<div class="sat-hero">
+<svg class="sat-hero-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
-<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#84cc16" stop-opacity="0.45"/><stop offset="100%" stop-color="#14532d" stop-opacity="0.1"/></linearGradient>
-<pattern id="gridP" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/></pattern>
+<linearGradient id="fg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#84cc16" stop-opacity="0.55"/><stop offset="100%" stop-color="#14532d" stop-opacity="0.1"/></linearGradient>
+<pattern id="satGrid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/></pattern>
 </defs>
-<rect width="1200" height="420" fill="url(#gridP)"/>
-<circle cx="920" cy="140" r="220" fill="url(#g1)"/>
-<path d="M0,330 Q300,250 620,320 T1200,280 L1200,420 L0,420 Z" fill="rgba(200,241,105,0.15)"/>
+<rect width="1200" height="420" fill="url(#satGrid)"/>
+<polygon points="0,420 0,250 280,190 540,260 880,170 1200,230 1200,420" fill="url(#fg1)"/>
+<path d="M0,290 Q320,210 640,275 T1200,235" fill="none" stroke="rgba(200,241,105,0.45)" stroke-width="2.5" stroke-dasharray="8 6"/>
+<circle cx="910" cy="145" r="140" fill="none" stroke="rgba(200,241,105,0.28)" stroke-width="1.5"/>
+<circle cx="910" cy="145" r="85" fill="none" stroke="rgba(200,241,105,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
 </svg>
-<div class="farmio-nav">
-<div class="farmio-brand">
-<div class="farmio-brand-icon">🌿</div>
-<span>AgroSat AI</span>
+<div class="sat-scan-line"></div>
+<div class="sat-hero-top">
+<div class="sat-badge"><span class="sat-dot"></span> AgroSat AI &bull; EuroSAT Sentinel-2</div>
+<div class="sat-badge">Custom CNN + MobileNetV2 Unified</div>
 </div>
-<div class="farmio-nav-pills">
-<span class="farmio-pill-active">Home</span>
-<span class="farmio-pill-item">Klasifikasi</span>
-<span class="farmio-pill-item">Grad-CAM</span>
-<span class="farmio-pill-item">Evaluasi</span>
+<div class="sat-hero-body">
+<div>
+<h1 class="sat-hero-h1">Smart Satellite AI Driving Precision Agriculture</h1>
+<p class="sat-hero-p">Platform terpadu untuk klasifikasi tutupan lahan satelit Sentinel-2 menggunakan Custom CNN dan MobileNetV2, dilengkapi peta panas Grad-CAM serta rekomendasi pengelolaan lahan Smart Farm.</p>
 </div>
-<div class="farmio-cta-dark">
-<span>EuroSAT Sentinel-2</span>
-<span class="farmio-cta-circle">↗</span>
-</div>
-</div>
-<div class="farmio-hero-body">
-<div class="farmio-hero-left">
-<h1 class="farmio-hero-h1">Smart Technology Driving the Agriculture Revolution</h1>
-<p class="farmio-hero-p">Klasifikasi tutupan lahan berbasis citra satelit Sentinel-2 menggunakan Custom CNN &amp; MobileNetV2 dengan Explainable AI (Grad-CAM) untuk pertanian presisi.</p>
-<div class="farmio-btn-lime">
-<span>Mulai Analisis Lahan</span>
-<span class="farmio-btn-lime-circle">↗</span>
-</div>
-</div>
-<div class="farmio-glass-card">
-<div class="farmio-glass-tag">Satellite AI 2026</div>
-<div style="font-weight:700; font-size:0.98rem; margin-bottom:4px;">Explainable Grad-CAM</div>
-<div style="font-size:0.82rem; color:rgba(255,255,255,0.82); line-height:1.45;">Deteksi area pertanian, irigasi, hutan, hingga alih fungsi lahan secara transparan &amp; real-time.</div>
+<div class="sat-glass-card">
+<div class="sat-glass-tag">Explainable AI</div>
+<div style="font-weight:700; font-size:0.98rem; margin-bottom:4px;">Dual-Model + Grad-CAM</div>
+<div style="font-size:0.82rem; color:rgba(255,255,255,0.84); line-height:1.45;">Bandingkan prediksi kedua model secara bersamaan lengkap dengan intensitas heatmap interaktif.</div>
 </div>
 </div>
 </div>"""
 
-INTRO_AND_CARDS_HTML = """<div class="farmio-intro-grid">
+INTRO_AND_CARDS_HTML = """<div class="intro-grid">
 <div>
-<h2 class="farmio-section-title">Empowering Farmers with Satellite AI</h2>
-<div class="farmio-stats-row">
-<div>
-<div class="farmio-stat-num">27.000+</div>
-<div class="farmio-stat-label">Citra Sentinel-2</div>
-</div>
-<div>
-<div class="farmio-stat-num">10 Kelas</div>
-<div class="farmio-stat-label">Tutupan Lahan</div>
-</div>
-<div>
-<div class="farmio-stat-num">96.96%</div>
-<div class="farmio-stat-label">Akurasi Custom CNN</div>
-</div>
+<h2 style="font-size:1.8rem; font-weight:800; letter-spacing:-0.025em; margin:0; color:#111812;">Empowering Farmers with Satellite AI</h2>
+<div class="stats-row">
+<div><div class="stat-num">27.000+</div><div class="stat-label">Citra Sentinel-2</div></div>
+<div><div class="stat-num">10 Kelas</div><div class="stat-label">Tutupan Lahan</div></div>
+<div><div class="stat-num">96.96%</div><div class="stat-label">Akurasi Custom CNN</div></div>
 </div>
 </div>
 <div>
-<p style="color:#4b564d; font-size:0.96rem; line-height:1.65; margin:0 0 14px 0;">
-AgroSat AI membandingkan arsitektur <strong>Custom CNN</strong> dan <strong>MobileNetV2</strong> pada dataset EuroSAT untuk membantu pemetaan lahan produktif, sumber irigasi, serta konservasi ekosistem pertanian berkelanjutan.
+<p style="color:#4b564d; font-size:0.95rem; line-height:1.65; margin:0;">
+Semua model kini tergabung dalam satu aplikasi web interaktif: unggah citra satelit sekali untuk mendapatkan prediksi gabungan <strong>Custom CNN</strong> &amp; <strong>MobileNetV2</strong>, peta fokus <strong>Grad-CAM</strong>, dan rekomendasi <strong>Smart Farm</strong>.
 </p>
-<div class="farmio-btn-lime" style="padding:7px 8px 7px 16px; font-size:0.82rem;">
-<span>10 Kelas EuroSAT</span>
-<span class="farmio-btn-lime-circle" style="width:22px;height:22px;font-size:0.75rem;">✓</span>
 </div>
 </div>
+<div class="features-grid">
+<div class="feat-card">
+<div class="feat-icon">⚡</div>
+<div class="feat-title">Custom CNN (96.96%)</div>
+<p class="feat-desc">Arsitektur 4-blok ringan (~652K parameter) dengan inferensi cepat untuk klasifikasi lahan.</p>
 </div>
-<div class="farmio-features-grid">
-<div class="farmio-feat-card">
-<div class="farmio-feat-icon">⚡</div>
-<div class="farmio-feat-title">Custom CNN Ringan</div>
-<p class="farmio-feat-desc">4-blok konvolusi dengan ~652 ribu parameter, latensi cepat, dan akurasi uji 96.96%.</p>
+<div class="feat-card lime">
+<div class="feat-icon">🔍</div>
+<div class="feat-title">MobileNetV2 &amp; Grad-CAM</div>
+<p class="feat-desc">Transfer learning dengan visualisasi heatmap interaktif untuk melihat fokus keputusan AI.</p>
 </div>
-<div class="farmio-feat-card lime">
-<div class="farmio-feat-icon">🔍</div>
-<div class="farmio-feat-title">MobileNetV2 &amp; Grad-CAM</div>
-<p class="farmio-feat-desc">Transfer learning dengan peta panas Grad-CAM untuk melihat fokus visual model.</p>
+<div class="feat-card">
+<div class="feat-icon">🌱</div>
+<div class="feat-title">Smart Farm Advisory</div>
+<p class="feat-desc">Rekomendasi praktis pengelolaan pertanian, irigasi, dan konservasi secara otomatis.</p>
 </div>
-<div class="farmio-feat-card">
-<div class="farmio-feat-icon">🌱</div>
-<div class="farmio-feat-title">Smart Farm Advisory</div>
-<p class="farmio-feat-desc">Rekomendasi pengelolaan lahan otomatis berdasarkan kelas tutupan lahan terdeteksi.</p>
-</div>
-<div class="farmio-feat-card">
-<div class="farmio-feat-icon">📊</div>
-<div class="farmio-feat-title">Evaluasi Komprehensif</div>
-<p class="farmio-feat-desc">Dilengkapi Confusion Matrix, F1-Score per kelas, dan kurva pelatihan lengkap.</p>
+<div class="feat-card">
+<div class="feat-icon">📊</div>
+<div class="feat-title">Evaluasi &amp; EDA Lengkap</div>
+<p class="feat-desc">Confusion Matrix, F1-Score per kelas, dan kurva pelatihan dalam satu dashboard.</p>
 </div>
 </div>"""
 
-FOOTER_HTML = """<div class="farmio-footer">
+FOOTER_HTML = """<div class="sat-footer">
 <div>
-<div style="font-weight:800; font-size:1.15rem;">🌿 AgroSat AI — EuroSAT Smart Farm</div>
-<div class="farmio-footer-sub">Transform Your Farm with Modern Satellite AI &bull; Custom CNN &amp; MobileNetV2</div>
+<div style="font-weight:800; font-size:1.1rem;">🌿 AgroSat AI — EuroSAT Smart Farm</div>
+<div style="color:#9ca89e; font-size:0.83rem; margin-top:4px;">Unified Custom CNN &amp; MobileNetV2 &bull; Sentinel-2 Land Cover Classification</div>
 </div>
-<div class="farmio-btn-lime">
-<span>Ready for Inference</span>
-<span class="farmio-btn-lime-circle">↗</span>
+<div style="background:#c8f169; color:#111812; font-weight:700; font-size:0.82rem; padding:7px 16px; border-radius:999px;">
+10 Kelas Tutupan Lahan &bull; Grad-CAM Aktif
 </div>
 </div>"""
 
@@ -659,6 +625,7 @@ def run_single_model_prediction(
     resized_pil: Image.Image,
     img_batch: tf.Tensor,
     class_names: list[str],
+    alpha: float = 0.45,
 ):
     t0 = time.perf_counter()
     if model_key == "cnn":
@@ -677,7 +644,7 @@ def run_single_model_prediction(
         {"class_name": class_names[int(i)], "probability": float(probs[int(i)])}
         for i in top_indices
     ]
-    gradcam_img = render_gradcam_overlay(resized_pil, heatmap)
+    gradcam_img = render_gradcam_overlay(resized_pil, heatmap, alpha=alpha)
 
     return {
         "model_key": model_key,
@@ -692,52 +659,101 @@ def run_single_model_prediction(
 
 def main():
     st.set_page_config(
-        page_title="AgroSat AI — Smart Agriculture Land Cover Classification",
+        page_title="AgroSat AI — Smart Satellite Land Cover Classification",
         page_icon="🌿",
         layout="wide",
+        initial_sidebar_state="collapsed",
     )
-    st.markdown(FARMIO_CSS, unsafe_allow_html=True)
+    st.markdown(APP_CSS, unsafe_allow_html=True)
+
+    if "active_section" not in st.session_state:
+        st.session_state["active_section"] = "predict"
+    if "selected_class" not in st.session_state:
+        st.session_state["selected_class"] = "AnnualCrop"
 
     class_names = load_json(SAVED_MODELS_DIR / "class_names.json", DEFAULT_CLASS_NAMES)
     farm_recommendations = load_json(SAVED_MODELS_DIR / "farm_recommendations.json", {})
     evaluation_summary = load_json(SAVED_MODELS_DIR / "evaluation_summary.json", {})
 
-    with st.sidebar:
-        st.markdown("### ⚙️ Pengaturan Model")
-        mode_label = st.radio(
-            "Pilih Arsitektur",
-            options=["Keduanya (Custom CNN & MobileNetV2)", "Custom CNN", "MobileNetV2"],
-            index=0,
-        )
-        mode_map = {
-            "Keduanya (Custom CNN & MobileNetV2)": "both",
-            "Custom CNN": "cnn",
-            "MobileNetV2": "mobilenetv2",
-        }
-        mode = mode_map[mode_label]
-        st.divider()
-        st.markdown("### 🛰️ EuroSAT Sentinel-2")
-        st.markdown(
-            "- **Resolusi:** `96 x 96` px\n"
-            "- **Total Citra:** 27.000 RGB\n"
-            "- **Split:** 18.900 / 5.400 / 2.700"
-        )
+    # Interactive Top Navigation Bar (All buttons clickable!)
+    nav_cols = st.columns([1.4, 1, 1, 1, 1])
+    with nav_cols[0]:
+        st.markdown("### 🌿 AgroSat AI")
+    with nav_cols[1]:
+        if st.button(
+            "🔍 Klasifikasi & Grad-CAM",
+            type="primary" if st.session_state["active_section"] == "predict" else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["active_section"] = "predict"
+            st.rerun()
+    with nav_cols[2]:
+        if st.button(
+            "📊 Evaluasi Model",
+            type="primary" if st.session_state["active_section"] == "eval" else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["active_section"] = "eval"
+            st.rerun()
+    with nav_cols[3]:
+        if st.button(
+            "🌱 10 Kelas Lahan",
+            type="primary" if st.session_state["active_section"] == "classes" else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["active_section"] = "classes"
+            st.rerun()
+    with nav_cols[4]:
+        if st.button(
+            "❓ FAQ & Metodologi",
+            type="primary" if st.session_state["active_section"] == "faq" else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["active_section"] = "faq"
+            st.rerun()
 
     st.html(HERO_HTML)
+
+    # Interactive Quick Action CTA Buttons right below Hero
+    cta_cols = st.columns([1.2, 1.2, 2.6])
+    with cta_cols[0]:
+        if st.button("🚀 Mulai Klasifikasi Citra ↗", type="primary", use_container_width=True):
+            st.session_state["active_section"] = "predict"
+            st.rerun()
+    with cta_cols[1]:
+        if st.button("📈 Lihat Performa Model ↗", use_container_width=True):
+            st.session_state["active_section"] = "eval"
+            st.rerun()
+
     st.html(INTRO_AND_CARDS_HTML)
 
-    tab_pred, tab_eval = st.tabs(
-        ["🔍 Klasifikasi & Grad-CAM", "📊 Evaluasi & Grafik Performa"]
-    )
+    section = st.session_state["active_section"]
 
-    with tab_pred:
+    if section == "predict":
+        st.markdown("## 🔍 Klasifikasi Terpadu (Custom CNN & MobileNetV2)")
+        ctrl1, ctrl2 = st.columns([1.5, 1])
+        with ctrl1:
+            mode_choice = st.radio(
+                "Tampilan Model",
+                options=["Gabungan (Custom CNN + MobileNetV2)", "Custom CNN Saja", "MobileNetV2 Saja"],
+                horizontal=True,
+            )
+        with ctrl2:
+            heatmap_alpha = st.slider(
+                "Intensitas Heatmap Grad-CAM",
+                min_value=0.15,
+                max_value=0.85,
+                value=0.45,
+                step=0.05,
+            )
+
         uploaded_file = st.file_uploader(
             "Unggah Citra Satelit Sentinel-2 (.jpg, .jpeg, .png)",
             type=["jpg", "jpeg", "png"],
         )
 
         if uploaded_file is None:
-            st.info("Unggah citra satelit di atas untuk melihat hasil prediksi Custom CNN, MobileNetV2, peta panas Grad-CAM, dan rekomendasi Smart Farm.")
+            st.info("Unggah citra satelit di atas untuk menjalankan Custom CNN dan MobileNetV2 secara bersamaan dalam satu tampilan interaktif.")
         else:
             try:
                 pil_img = Image.open(uploaded_file)
@@ -750,14 +766,16 @@ def main():
             display_original = resized_pil.resize(DISPLAY_SIZE, Image.BICUBIC)
 
             predictions = []
-            if mode in {"both", "cnn"}:
-                predictions.append(
-                    run_single_model_prediction("cnn", models["cnn"], resized_pil, img_batch, class_names)
-                )
-            if mode in {"both", "mobilenetv2"}:
+            if mode_choice in {"Gabungan (Custom CNN + MobileNetV2)", "Custom CNN Saja"}:
                 predictions.append(
                     run_single_model_prediction(
-                        "mobilenetv2", models["mobilenetv2"], resized_pil, img_batch, class_names
+                        "cnn", models["cnn"], resized_pil, img_batch, class_names, alpha=heatmap_alpha
+                    )
+                )
+            if mode_choice in {"Gabungan (Custom CNN + MobileNetV2)", "MobileNetV2 Saja"}:
+                predictions.append(
+                    run_single_model_prediction(
+                        "mobilenetv2", models["mobilenetv2"], resized_pil, img_batch, class_names, alpha=heatmap_alpha
                     )
                 )
 
@@ -777,11 +795,21 @@ def main():
                     st.image(display_original, caption="Pratinjau 224x224 px", use_container_width=True)
 
             with col_adv:
+                agreement_text = ""
+                if len(predictions) == 2:
+                    if predictions[0]["predicted_class"] == predictions[1]["predicted_class"]:
+                        agreement_text = "✅ Kedua model sepakat pada kelas yang sama."
+                    else:
+                        agreement_text = (
+                            f"⚖️ Perbedaan prediksi: Custom CNN memilih **{predictions[0]['predicted_class']}**, "
+                            f"MobileNetV2 memilih **{predictions[1]['predicted_class']}**."
+                        )
                 st.html(
-                    f"""<div class="farmio-advisory-card">
-<span class="farmio-advisory-pill">{advisory.get("kategori", "Tutupan Lahan")}</span>
+                    f"""<div class="advisory-card">
+<span class="advisory-pill">{advisory.get("kategori", "Tutupan Lahan")}</span>
 <h3 style="margin: 2px 0 8px 0; color: #111812; font-weight: 800;">Kelas Terdeteksi: {primary_class}</h3>
-<p style="color: #1c2818; margin: 0; font-size: 0.96rem; line-height: 1.55;">{advisory.get("rekomendasi", "")}</p>
+<p style="color: #1b2717; margin: 0 0 8px 0; font-size: 0.96rem; line-height: 1.55;">{advisory.get("rekomendasi", "")}</p>
+<div style="font-size: 0.84rem; font-weight: 700; color: #111812;">{agreement_text}</div>
 </div>"""
                 )
 
@@ -797,7 +825,7 @@ def main():
 
                         st.image(
                             pred["gradcam_image"],
-                            caption=f"Grad-CAM Overlay — {pred['model_name']}",
+                            caption=f"Grad-CAM Overlay ({int(heatmap_alpha * 100)}%) — {pred['model_name']}",
                             use_container_width=True,
                         )
 
@@ -812,32 +840,102 @@ def main():
                             )
                         st.html(probs_html)
 
-    with tab_eval:
+    elif section == "eval":
+        st.markdown("## 📊 Evaluasi & Perbandingan Performa Model")
         if evaluation_summary:
             if "models" in evaluation_summary:
                 with st.container(border=True):
-                    st.markdown("**📈 Perbandingan Performa Model (Test Set)**")
+                    st.markdown("**📈 Ringkasan Metrik Test Set (2.700 Citra)**")
                     st.dataframe(pd.DataFrame(evaluation_summary["models"]), use_container_width=True)
-
             if "per_class_f1" in evaluation_summary:
                 with st.container(border=True):
                     st.markdown("**🎯 Perbandingan F1-Score per Kelas**")
                     st.dataframe(pd.DataFrame(evaluation_summary["per_class_f1"]), use_container_width=True)
 
         if PLOTS_DIR.exists():
-            st.markdown("### 🖼️ Grafik Evaluasi & Exploratory Data Analysis")
+            plot_filter = st.radio(
+                "Filter Grafik",
+                options=["Semua Grafik", "Evaluasi", "EDA"],
+                horizontal=True,
+            )
             available_plots = [
-                (fname, title)
-                for fname, title in PLOT_TITLES.items()
-                if (PLOTS_DIR / fname).exists()
+                (fname, title, cat)
+                for fname, (title, cat) in PLOT_TITLES.items()
+                if (PLOTS_DIR / fname).exists() and (plot_filter == "Semua Grafik" or cat == plot_filter)
             ]
             for i in range(0, len(available_plots), 2):
                 row_cols = st.columns(2)
-                for col, (fname, title) in zip(row_cols, available_plots[i : i + 2]):
+                for col, (fname, title, _) in zip(row_cols, available_plots[i : i + 2]):
                     with col:
                         with st.container(border=True):
                             st.markdown(f"**{title}**")
                             st.image(str(PLOTS_DIR / fname), use_container_width=True)
+
+    elif section == "classes":
+        st.markdown("## 🌱 Eksplorasi 10 Kelas Tutupan Lahan EuroSAT")
+        st.caption("Klik salah satu tombol kelas di bawah untuk melihat kategori Smart Farm, rekomendasi pengelolaan, dan skor F1 kedua model.")
+        btn_rows = [class_names[:5], class_names[5:]]
+        for row in btn_rows:
+            cols = st.columns(len(row))
+            for col, cname in zip(cols, row):
+                with col:
+                    if st.button(
+                        cname,
+                        type="primary" if st.session_state["selected_class"] == cname else "secondary",
+                        use_container_width=True,
+                    ):
+                        st.session_state["selected_class"] = cname
+                        st.rerun()
+
+        sel = st.session_state["selected_class"]
+        adv = farm_recommendations.get(sel, {})
+        f1_row = next(
+            (r for r in evaluation_summary.get("per_class_f1", []) if r.get("ClassName") == sel),
+            None,
+        )
+        c1, c2 = st.columns([2, 1])
+        with c1:
+            st.html(
+                f"""<div class="advisory-card">
+<span class="advisory-pill">{adv.get("kategori", "Tutupan Lahan")}</span>
+<h3 style="margin: 2px 0 8px 0; color: #111812; font-weight: 800;">{sel}</h3>
+<p style="color: #1b2717; margin: 0; font-size: 0.96rem; line-height: 1.55;">{adv.get("rekomendasi", "Tidak ada catatan.")}</p>
+</div>"""
+            )
+        with c2:
+            with st.container(border=True):
+                st.markdown("**Skor F1-Score Kelas Ini**")
+                if f1_row:
+                    st.metric("Custom CNN", f"{f1_row.get('Custom CNN', 0):.4f}")
+                    st.metric("MobileNetV2", f"{f1_row.get('MobileNetV2', 0):.4f}")
+                else:
+                    st.write("Data F1 tidak tersedia.")
+
+    elif section == "faq":
+        st.markdown("## ❓ Pertanyaan Umum & Metodologi")
+        with st.expander("1. Apa perbedaan Custom CNN dan MobileNetV2 pada proyek ini?", expanded=True):
+            st.write(
+                "Custom CNN dibangun dari awal dengan 4 blok konvolusi (~652 ribu parameter) dan mencapai "
+                "Test Accuracy **96.96%** dengan latensi rata-rata ~3.31 ms/citra. MobileNetV2 menggunakan "
+                "transfer learning (~2.58 juta parameter) dengan Test Accuracy **95.41%**."
+            )
+        with st.expander("2. Bagaimana cara kerja Grad-CAM pada aplikasi ini?"):
+            st.write(
+                "Grad-CAM menghitung gradien dari skor kelas prediksi terhadap feature map lapisan konvolusi terakhir "
+                "(lapisan `relu_b4` pada Custom CNN dan output backbone pada MobileNetV2), lalu menampilkannya sebagai "
+                "peta panas (heatmap) di atas citra satelit."
+            )
+        with st.expander("3. Dataset apa yang digunakan?"):
+            st.write(
+                "Dataset **EuroSAT (Sentinel-2 RGB)** yang terdiri dari 27.000 citra satelit dalam 10 kelas tutupan lahan "
+                "(18.900 train, 5.400 validation, 2.700 test) berukuran `96 x 96` piksel."
+            )
+        with st.expander("4. Mengapa tema Smart Farm digunakan?"):
+            st.write(
+                "Pemetaan otomatis membantu memantau lahan pertanian aktif (`AnnualCrop`, `PermanentCrop`, `Pasture`), "
+                "sumber irigasi (`River`, `SeaLake`), kawasan penyangga (`Forest`, `HerbaceousVegetation`), "
+                "dan potensi alih fungsi lahan (`Residential`, `Industrial`, `Highway`)."
+            )
 
     st.html(FOOTER_HTML)
 
