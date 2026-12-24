@@ -56,433 +56,309 @@ _KERAS_COMPAT_DROP_KEYS = {
     "quantization_config",
 }
 
-APP_CSS = """<link rel="preconnect" href="https://fonts.googleapis.com" />
+FARM_BG_SVG_URI = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E"
+    "%3Cdefs%3E"
+    "%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E"
+    "%3Cstop offset='0%25' stop-color='%23f3f9ef'/%3E"
+    "%3Cstop offset='100%25' stop-color='%23e3f0dc'/%3E"
+    "%3C/linearGradient%3E"
+    "%3Cpattern id='rows' width='28' height='28' patternUnits='userSpaceOnUse' patternTransform='rotate(-12)'%3E"
+    "%3Cline x1='0' y1='0' x2='0' y2='28' stroke='%2384cc16' stroke-opacity='0.09' stroke-width='2'/%3E"
+    "%3C/pattern%3E"
+    "%3C/defs%3E"
+    "%3Crect width='1440' height='900' fill='url(%23sky)'/%3E"
+    "%3Crect width='1440' height='900' fill='url(%23rows)'/%3E"
+    "%3Cpath d='M0,720 Q360,640 720,700 T1440,660 L1440,900 L0,900 Z' fill='%23cbe5bc' fill-opacity='0.45'/%3E"
+    "%3Cpath d='M0,790 Q420,730 880,785 T1440,750 L1440,900 L0,900 Z' fill='%23a7d38d' fill-opacity='0.35'/%3E"
+    "%3C/svg%3E"
+)
+
+APP_CSS = f"""<link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-@keyframes fadeInUp {
-from { opacity: 0; transform: translateY(18px); }
-to { opacity: 1; transform: translateY(0); }
-}
-@keyframes floatSlow {
-0%, 100% { transform: translateY(0px); }
-50% { transform: translateY(-6px); }
-}
-@keyframes pulseDot {
-0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.7); }
-50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(200, 241, 105, 0); }
-}
-@keyframes scanSweep {
-0% { transform: translateX(-100%); }
-100% { transform: translateX(220%); }
-}
-@keyframes growBar {
-from { width: 0%; }
-}
-html, body, [class*="css"], .stApp {
+@keyframes fadeInUp {{
+from {{ opacity: 0; transform: translateY(12px); }}
+to {{ opacity: 1; transform: translateY(0); }}
+}}
+@keyframes pulseDot {{
+0%, 100% {{ transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.7); }}
+50% {{ transform: scale(1.15); box-shadow: 0 0 0 7px rgba(200, 241, 105, 0); }}
+}}
+@keyframes growBar {{
+from {{ width: 0%; }}
+}}
+html, body, [class*="css"], .stApp {{
 font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif !important;
-background-color: #fafcf9 !important;
-background-image: radial-gradient(#d7e4d1 1.1px, transparent 1.1px) !important;
-background-size: 26px 26px !important;
+background-color: #eef6e8 !important;
+background-image: url("{FARM_BG_SVG_URI}") !important;
+background-size: cover !important;
+background-attachment: fixed !important;
 color: #111812 !important;
-}
-.block-container {
-padding-top: 1rem !important;
+}}
+.block-container {{
+padding-top: 0.9rem !important;
 padding-bottom: 0 !important;
 max-width: 1320px !important;
-}
-section[data-testid="stSidebar"] {
-background-color: #f4f7f2 !important;
-border-right: 1px solid #e2eadf !important;
-}
-[data-testid="stVerticalBlockBorderWrapper"] {
-background-color: rgba(255, 255, 255, 0.94) !important;
+}}
+section[data-testid="stSidebar"] {{
+background-color: #f4f9f0 !important;
+border-right: 1px solid #d7e6cf !important;
+}}
+[data-testid="stVerticalBlockBorderWrapper"] {{
+background-color: rgba(255, 255, 255, 0.95) !important;
 backdrop-filter: blur(8px);
-border: 1px solid #e2eadf !important;
-border-radius: 22px !important;
-padding: 18px 20px !important;
-box-shadow: 0 8px 24px rgba(17, 24, 18, 0.04) !important;
-transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
-animation: fadeInUp 0.55s ease both;
-}
-[data-testid="stVerticalBlockBorderWrapper"]:hover {
-transform: translateY(-4px);
-box-shadow: 0 16px 34px rgba(19, 93, 59, 0.09) !important;
-border-color: #a3e635 !important;
-}
-/* Interactive Buttons */
-div.stButton > button {
+border: 1px solid #dce8d6 !important;
+border-radius: 20px !important;
+padding: 16px 18px !important;
+box-shadow: 0 8px 24px rgba(20, 56, 28, 0.06) !important;
+transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+animation: fadeInUp 0.45s ease both;
+}}
+[data-testid="stVerticalBlockBorderWrapper"]:hover {{
+transform: translateY(-3px);
+box-shadow: 0 14px 30px rgba(20, 83, 45, 0.11) !important;
+border-color: #84cc16 !important;
+}}
+div.stButton > button {{
 border-radius: 999px !important;
 font-weight: 700 !important;
-font-size: 0.86rem !important;
-padding: 0.52rem 1.2rem !important;
-border: 1px solid #dce6d8 !important;
-background: #ffffff !important;
+font-size: 0.85rem !important;
+padding: 0.48rem 1.05rem !important;
+border: 1px solid #d4e3cc !important;
+background: rgba(255, 255, 255, 0.95) !important;
 color: #111812 !important;
-transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
-box-shadow: 0 2px 8px rgba(17, 24, 18, 0.04) !important;
-}
-div.stButton > button:hover {
+transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+box-shadow: 0 2px 8px rgba(17, 24, 18, 0.05) !important;
+}}
+div.stButton > button:hover {{
 transform: translateY(-2px) scale(1.02) !important;
 border-color: #84cc16 !important;
-background: #f2fce2 !important;
+background: #f0fce0 !important;
 color: #111812 !important;
-box-shadow: 0 8px 20px rgba(132, 204, 22, 0.22) !important;
-}
-div.stButton > button[kind="primary"] {
+box-shadow: 0 8px 18px rgba(132, 204, 22, 0.24) !important;
+}}
+div.stButton > button[kind="primary"] {{
 background: #c8f169 !important;
 color: #111812 !important;
-border: 1px solid #a3e635 !important;
-}
-div.stButton > button[kind="primary"]:hover {
+border: 1px solid #9fd629 !important;
+}}
+div.stButton > button[kind="primary"]:hover {{
 background: #b7ea47 !important;
-box-shadow: 0 10px 24px rgba(163, 230, 53, 0.35) !important;
-}
-/* Hero Satellite Farmland Banner */
-.sat-hero {
+box-shadow: 0 10px 22px rgba(163, 230, 53, 0.35) !important;
+}}
+/* Compact Farm Banner */
+.farm-banner {{
 position: relative;
-border-radius: 28px;
+border-radius: 22px;
 overflow: hidden;
-min-height: 350px;
-background: linear-gradient(135deg, #0b2216 0%, #164429 48%, #2e6b29 100%);
+background: linear-gradient(120deg, #123522 0%, #1f5a33 55%, #3d7d2c 100%);
 color: #ffffff;
-padding: 28px 34px;
-margin: 10px 0 22px 0;
+padding: 18px 26px;
+margin: 8px 0 16px 0;
 display: flex;
-flex-direction: column;
+align-items: center;
 justify-content: space-between;
-box-shadow: 0 20px 46px rgba(11, 34, 22, 0.18);
-animation: fadeInUp 0.55s ease both;
-}
-.sat-hero-svg {
+flex-wrap: wrap;
+gap: 16px;
+box-shadow: 0 14px 32px rgba(18, 53, 34, 0.16);
+animation: fadeInUp 0.4s ease both;
+}}
+.farm-banner-svg {{
 position: absolute;
 inset: 0;
 width: 100%;
 height: 100%;
-opacity: 0.42;
+opacity: 0.34;
 pointer-events: none;
-}
-.sat-scan-line {
-position: absolute;
-top: 0;
-bottom: 0;
-width: 35%;
-background: linear-gradient(90deg, transparent, rgba(200, 241, 105, 0.14), transparent);
-animation: scanSweep 6s linear infinite;
-pointer-events: none;
-}
-.sat-hero-top {
+}}
+.farm-banner-left {{
 position: relative;
 z-index: 2;
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 12px;
-}
-.sat-badge {
-display: inline-flex;
-align-items: center;
-gap: 8px;
-background: rgba(255, 255, 255, 0.14);
-backdrop-filter: blur(10px);
-border: 1px solid rgba(255, 255, 255, 0.24);
-padding: 6px 14px;
-border-radius: 999px;
-font-size: 0.8rem;
-font-weight: 600;
-color: #ffffff;
-}
-.sat-dot {
-width: 8px;
-height: 8px;
-border-radius: 50%;
-background: #c8f169;
-animation: pulseDot 2.2s infinite;
-}
-.sat-hero-body {
-position: relative;
-z-index: 2;
-display: flex;
-align-items: flex-end;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 24px;
-margin-top: 22px;
-}
-.sat-hero-h1 {
-font-size: 2.35rem;
+max-width: 720px;
+}}
+.farm-banner-title {{
+font-size: 1.45rem;
 font-weight: 800;
-line-height: 1.12;
-letter-spacing: -0.03em;
-margin: 0 0 12px 0;
+line-height: 1.2;
+margin: 0 0 4px 0;
 color: #ffffff;
-max-width: 630px;
-}
-.sat-hero-p {
-font-size: 0.96rem;
-line-height: 1.6;
+}}
+.farm-banner-sub {{
+font-size: 0.88rem;
 color: rgba(255, 255, 255, 0.88);
 margin: 0;
-max-width: 580px;
-}
-.sat-glass-card {
-background: rgba(11, 24, 16, 0.6);
-backdrop-filter: blur(12px);
-border: 1px solid rgba(200, 241, 105, 0.35);
-border-radius: 20px;
-padding: 16px 20px;
-min-width: 250px;
-max-width: 300px;
-color: #ffffff;
-animation: floatSlow 4.5s ease-in-out infinite;
-}
-.sat-glass-tag {
-display: inline-block;
-background: #c8f169;
-color: #111812;
-font-size: 0.72rem;
-font-weight: 800;
-padding: 3px 10px;
-border-radius: 999px;
-margin-bottom: 8px;
-}
-/* Intro & Feature Cards */
-.intro-grid {
-display: grid;
-grid-template-columns: 1.1fr 1fr;
-gap: 26px;
-align-items: center;
-margin: 12px 0 22px 0;
-animation: fadeInUp 0.65s ease both;
-}
-.stats-row {
+}}
+.farm-banner-pills {{
+position: relative;
+z-index: 2;
 display: flex;
-gap: 28px;
+gap: 10px;
 flex-wrap: wrap;
-margin-top: 14px;
-}
-.stat-num {
-font-size: 1.7rem;
-font-weight: 800;
+}}
+.farm-stat-pill {{
+background: rgba(17, 24, 18, 0.5);
+backdrop-filter: blur(8px);
+border: 1px solid rgba(200, 241, 105, 0.4);
+border-radius: 14px;
+padding: 8px 14px;
+text-align: center;
+}}
+.farm-stat-pill b {{
+display: block;
+font-size: 1.05rem;
+color: #c8f169;
+line-height: 1.15;
+}}
+.farm-stat-pill span {{
+font-size: 0.72rem;
+color: rgba(255, 255, 255, 0.86);
+}}
+.advisory-card {{
+background: linear-gradient(135deg, #c8f169 0%, #e1f9a7 100%);
+border-radius: 20px;
+padding: 20px 22px;
 color: #111812;
-line-height: 1.1;
-}
-.stat-label {
-font-size: 0.8rem;
-color: #556358;
-}
-.features-grid {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 16px;
-margin-bottom: 24px;
-}
-.feat-card {
-background: rgba(255, 255, 255, 0.94);
-border: 1px solid #e2eadf;
-border-radius: 22px;
-padding: 20px;
-transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-animation: fadeInUp 0.7s ease both;
-}
-.feat-card:hover {
-transform: translateY(-6px);
-box-shadow: 0 16px 32px rgba(19, 93, 59, 0.1);
-border-color: #a3e635;
-}
-.feat-card.lime {
-background: #c8f169;
-border-color: #b2e246;
-}
-.feat-icon {
-width: 38px;
-height: 38px;
-border-radius: 12px;
-background: #f2f6ef;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 1.15rem;
-margin-bottom: 12px;
-}
-.feat-card.lime .feat-icon {
-background: rgba(17, 24, 18, 0.1);
-}
-.feat-title {
-font-size: 1rem;
-font-weight: 700;
-color: #111812;
-margin-bottom: 6px;
-}
-.feat-desc {
-font-size: 0.84rem;
-line-height: 1.5;
-color: #4b564d;
-margin: 0;
-}
-.feat-card.lime .feat-desc {
-color: #1b2717;
-}
-.advisory-card {
-background: linear-gradient(135deg, #c8f169 0%, #ddf89a 100%);
-border-radius: 22px;
-padding: 22px 24px;
-color: #111812;
-box-shadow: 0 10px 26px rgba(163, 230, 53, 0.22);
-animation: fadeInUp 0.45s ease both;
-}
-.advisory-pill {
+box-shadow: 0 10px 24px rgba(163, 230, 53, 0.22);
+animation: fadeInUp 0.4s ease both;
+}}
+.advisory-pill {{
 display: inline-block;
 background: #111812;
 color: #c8f169;
-font-size: 0.76rem;
+font-size: 0.75rem;
 font-weight: 700;
 padding: 4px 12px;
 border-radius: 999px;
-margin-bottom: 10px;
-}
-.prob-row {
-margin-bottom: 9px;
-}
-.prob-label {
+margin-bottom: 8px;
+}}
+.prob-row {{
+margin-bottom: 8px;
+}}
+.prob-label {{
 display: flex;
 justify-content: space-between;
 font-size: 0.84rem;
 font-weight: 600;
 color: #111812;
-margin-bottom: 4px;
-}
-.prob-track {
+margin-bottom: 3px;
+}}
+.prob-track {{
 width: 100%;
 height: 9px;
-background: #e7ece4;
+background: #e5eee0;
 border-radius: 999px;
 overflow: hidden;
-}
-.prob-fill {
+}}
+.prob-fill {{
 height: 100%;
 border-radius: 999px;
 background: linear-gradient(90deg, #135d3b, #84cc16);
-animation: growBar 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-[data-testid="stFileUploader"] {
+animation: growBar 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}}
+[data-testid="stFileUploader"] {{
 background: rgba(255, 255, 255, 0.96);
-border: 2px dashed #84cc16;
-border-radius: 22px;
-padding: 14px 18px;
+border: 2px dashed #7bc62d;
+border-radius: 20px;
+padding: 12px 16px;
 transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-[data-testid="stFileUploader"]:hover {
+}}
+[data-testid="stFileUploader"]:hover {{
 border-color: #135d3b;
-box-shadow: 0 10px 24px rgba(132, 204, 22, 0.14);
-}
-.sat-footer {
+box-shadow: 0 10px 24px rgba(132, 204, 22, 0.16);
+}}
+.features-grid {{
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 14px;
+margin: 22px 0 10px 0;
+}}
+.feat-card {{
+background: rgba(255, 255, 255, 0.94);
+border: 1px solid #dce8d6;
+border-radius: 18px;
+padding: 16px 18px;
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}}
+.feat-card:hover {{
+transform: translateY(-4px);
+box-shadow: 0 12px 26px rgba(19, 93, 59, 0.1);
+}}
+.feat-card.lime {{
+background: #c8f169;
+border-color: #a9db38;
+}}
+.sat-footer {{
 background: #111812;
 color: #ffffff;
-border-radius: 24px 24px 0 0;
-padding: 26px 32px;
-margin-top: 34px;
+border-radius: 22px 22px 0 0;
+padding: 22px 28px;
+margin-top: 28px;
 display: flex;
 justify-content: space-between;
 align-items: center;
 flex-wrap: wrap;
-gap: 16px;
-}
-@media (max-width: 960px) {
-.intro-grid, .features-grid {
+gap: 14px;
+}}
+@media (max-width: 960px) {{
+.features-grid {{
 grid-template-columns: repeat(2, 1fr) !important;
-}
-}
-@media (max-width: 640px) {
-.intro-grid, .features-grid {
+}}
+}}
+@media (max-width: 640px) {{
+.features-grid {{
 grid-template-columns: 1fr !important;
-}
-.sat-hero {
-padding: 20px;
-min-height: 290px;
-}
-.sat-hero-h1 {
-font-size: 1.6rem !important;
-}
-}
+}}
+.farm-banner-title {{
+font-size: 1.2rem !important;
+}}
+}}
 </style>"""
 
-HERO_HTML = """<div class="sat-hero">
-<svg class="sat-hero-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs>
-<linearGradient id="fg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#84cc16" stop-opacity="0.55"/><stop offset="100%" stop-color="#14532d" stop-opacity="0.1"/></linearGradient>
-<pattern id="satGrid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/></pattern>
-</defs>
-<rect width="1200" height="420" fill="url(#satGrid)"/>
-<polygon points="0,420 0,250 280,190 540,260 880,170 1200,230 1200,420" fill="url(#fg1)"/>
-<path d="M0,290 Q320,210 640,275 T1200,235" fill="none" stroke="rgba(200,241,105,0.45)" stroke-width="2.5" stroke-dasharray="8 6"/>
-<circle cx="910" cy="145" r="140" fill="none" stroke="rgba(200,241,105,0.28)" stroke-width="1.5"/>
-<circle cx="910" cy="145" r="85" fill="none" stroke="rgba(200,241,105,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+COMPACT_FARM_BANNER_HTML = """<div class="farm-banner">
+<svg class="farm-banner-svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0,150 Q280,90 580,145 T1200,115 L1200,200 L0,200 Z" fill="#84cc16" fill-opacity="0.35"/>
+<path d="M0,175 Q360,125 760,170 T1200,150 L1200,200 L0,200 Z" fill="#c8f169" fill-opacity="0.25"/>
+<path d="M0,135 Q300,85 620,135 T1200,105" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="6 6"/>
 </svg>
-<div class="sat-scan-line"></div>
-<div class="sat-hero-top">
-<div class="sat-badge"><span class="sat-dot"></span> AgroSat AI &bull; EuroSAT Sentinel-2</div>
-<div class="sat-badge">Custom CNN + MobileNetV2 Unified</div>
+<div class="farm-banner-left">
+<div class="farm-banner-title">🌾 AgroSat AI — Smart Farm &amp; EuroSAT Land Cover</div>
+<p class="farm-banner-sub">Klasifikasi tutupan lahan satelit Sentinel-2 terpadu (Custom CNN &amp; MobileNetV2) + Grad-CAM + Rekomendasi Pertanian.</p>
 </div>
-<div class="sat-hero-body">
-<div>
-<h1 class="sat-hero-h1">Smart Satellite AI Driving Precision Agriculture</h1>
-<p class="sat-hero-p">Platform terpadu untuk klasifikasi tutupan lahan satelit Sentinel-2 menggunakan Custom CNN dan MobileNetV2, dilengkapi peta panas Grad-CAM serta rekomendasi pengelolaan lahan Smart Farm.</p>
-</div>
-<div class="sat-glass-card">
-<div class="sat-glass-tag">Explainable AI</div>
-<div style="font-weight:700; font-size:0.98rem; margin-bottom:4px;">Dual-Model + Grad-CAM</div>
-<div style="font-size:0.82rem; color:rgba(255,255,255,0.84); line-height:1.45;">Bandingkan prediksi kedua model secara bersamaan lengkap dengan intensitas heatmap interaktif.</div>
-</div>
+<div class="farm-banner-pills">
+<div class="farm-stat-pill"><b>96.96%</b><span>Custom CNN</span></div>
+<div class="farm-stat-pill"><b>95.41%</b><span>MobileNetV2</span></div>
+<div class="farm-stat-pill"><b>10 Kelas</b><span>EuroSAT Farm</span></div>
 </div>
 </div>"""
 
-INTRO_AND_CARDS_HTML = """<div class="intro-grid">
-<div>
-<h2 style="font-size:1.8rem; font-weight:800; letter-spacing:-0.025em; margin:0; color:#111812;">Empowering Farmers with Satellite AI</h2>
-<div class="stats-row">
-<div><div class="stat-num">27.000+</div><div class="stat-label">Citra Sentinel-2</div></div>
-<div><div class="stat-num">10 Kelas</div><div class="stat-label">Tutupan Lahan</div></div>
-<div><div class="stat-num">96.96%</div><div class="stat-label">Akurasi Custom CNN</div></div>
-</div>
-</div>
-<div>
-<p style="color:#4b564d; font-size:0.95rem; line-height:1.65; margin:0;">
-Semua model kini tergabung dalam satu aplikasi web interaktif: unggah citra satelit sekali untuk mendapatkan prediksi gabungan <strong>Custom CNN</strong> &amp; <strong>MobileNetV2</strong>, peta fokus <strong>Grad-CAM</strong>, dan rekomendasi <strong>Smart Farm</strong>.
-</p>
-</div>
-</div>
-<div class="features-grid">
+BOTTOM_FEATURES_HTML = """<div class="features-grid">
 <div class="feat-card">
-<div class="feat-icon">⚡</div>
-<div class="feat-title">Custom CNN (96.96%)</div>
-<p class="feat-desc">Arsitektur 4-blok ringan (~652K parameter) dengan inferensi cepat untuk klasifikasi lahan.</p>
+<div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">⚡ Custom CNN (96.96%)</div>
+<div style="font-size:0.82rem; color:#4b564d;">4-blok konvolusi ringan (~652K parameter) untuk inferensi cepat.</div>
 </div>
 <div class="feat-card lime">
-<div class="feat-icon">🔍</div>
-<div class="feat-title">MobileNetV2 &amp; Grad-CAM</div>
-<p class="feat-desc">Transfer learning dengan visualisasi heatmap interaktif untuk melihat fokus keputusan AI.</p>
+<div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">🔍 MobileNetV2 &amp; Grad-CAM</div>
+<div style="font-size:0.82rem; color:#1b2717;">Visualisasi fokus area citra secara interaktif dengan heatmap.</div>
 </div>
 <div class="feat-card">
-<div class="feat-icon">🌱</div>
-<div class="feat-title">Smart Farm Advisory</div>
-<p class="feat-desc">Rekomendasi praktis pengelolaan pertanian, irigasi, dan konservasi secara otomatis.</p>
+<div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">🌱 Smart Farm Advisory</div>
+<div style="font-size:0.82rem; color:#4b564d;">Rekomendasi pengelolaan lahan pertanian, irigasi, dan konservasi.</div>
 </div>
 <div class="feat-card">
-<div class="feat-icon">📊</div>
-<div class="feat-title">Evaluasi &amp; EDA Lengkap</div>
-<p class="feat-desc">Confusion Matrix, F1-Score per kelas, dan kurva pelatihan dalam satu dashboard.</p>
+<div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">📊 Evaluasi Lengkap</div>
+<div style="font-size:0.82rem; color:#4b564d;">Confusion Matrix, F1-Score per kelas, dan analisis EDA EuroSAT.</div>
 </div>
 </div>"""
 
 FOOTER_HTML = """<div class="sat-footer">
 <div>
-<div style="font-weight:800; font-size:1.1rem;">🌿 AgroSat AI — EuroSAT Smart Farm</div>
-<div style="color:#9ca89e; font-size:0.83rem; margin-top:4px;">Unified Custom CNN &amp; MobileNetV2 &bull; Sentinel-2 Land Cover Classification</div>
+<div style="font-weight:800; font-size:1.05rem;">🌾 AgroSat AI — EuroSAT Smart Farm</div>
+<div style="color:#9ca89e; font-size:0.82rem; margin-top:3px;">Unified Custom CNN &amp; MobileNetV2 &bull; Sentinel-2 Land Cover Classification</div>
 </div>
-<div style="background:#c8f169; color:#111812; font-weight:700; font-size:0.82rem; padding:7px 16px; border-radius:999px;">
-10 Kelas Tutupan Lahan &bull; Grad-CAM Aktif
+<div style="background:#c8f169; color:#111812; font-weight:700; font-size:0.8rem; padding:6px 14px; border-radius:999px;">
+Smart Farm Ready &bull; Grad-CAM Active
 </div>
 </div>"""
 
@@ -659,8 +535,8 @@ def run_single_model_prediction(
 
 def main():
     st.set_page_config(
-        page_title="AgroSat AI — Smart Satellite Land Cover Classification",
-        page_icon="🌿",
+        page_title="AgroSat AI — Smart Farm Land Cover Classification",
+        page_icon="🌾",
         layout="wide",
         initial_sidebar_state="collapsed",
     )
@@ -675,10 +551,10 @@ def main():
     farm_recommendations = load_json(SAVED_MODELS_DIR / "farm_recommendations.json", {})
     evaluation_summary = load_json(SAVED_MODELS_DIR / "evaluation_summary.json", {})
 
-    # Interactive Top Navigation Bar (All buttons clickable!)
-    nav_cols = st.columns([1.4, 1, 1, 1, 1])
+    # 1. Compact Clickable Top Nav Bar (Always visible at top)
+    nav_cols = st.columns([1.3, 1, 1, 1, 1])
     with nav_cols[0]:
-        st.markdown("### 🌿 AgroSat AI")
+        st.markdown("### 🌾 AgroSat AI")
     with nav_cols[1]:
         if st.button(
             "🔍 Klasifikasi & Grad-CAM",
@@ -712,29 +588,17 @@ def main():
             st.session_state["active_section"] = "faq"
             st.rerun()
 
-    st.html(HERO_HTML)
+    # 2. Compact Farm Banner (Does NOT cover the features below!)
+    st.html(COMPACT_FARM_BANNER_HTML)
 
-    # Interactive Quick Action CTA Buttons right below Hero
-    cta_cols = st.columns([1.2, 1.2, 2.6])
-    with cta_cols[0]:
-        if st.button("🚀 Mulai Klasifikasi Citra ↗", type="primary", use_container_width=True):
-            st.session_state["active_section"] = "predict"
-            st.rerun()
-    with cta_cols[1]:
-        if st.button("📈 Lihat Performa Model ↗", use_container_width=True):
-            st.session_state["active_section"] = "eval"
-            st.rerun()
-
-    st.html(INTRO_AND_CARDS_HTML)
-
+    # 3. Active Interactive Workspace Immediately Visible Above the Fold
     section = st.session_state["active_section"]
 
     if section == "predict":
-        st.markdown("## 🔍 Klasifikasi Terpadu (Custom CNN & MobileNetV2)")
-        ctrl1, ctrl2 = st.columns([1.5, 1])
+        ctrl1, ctrl2 = st.columns([1.6, 1])
         with ctrl1:
             mode_choice = st.radio(
-                "Tampilan Model",
+                "Mode Model",
                 options=["Gabungan (Custom CNN + MobileNetV2)", "Custom CNN Saja", "MobileNetV2 Saja"],
                 horizontal=True,
             )
@@ -753,7 +617,7 @@ def main():
         )
 
         if uploaded_file is None:
-            st.info("Unggah citra satelit di atas untuk menjalankan Custom CNN dan MobileNetV2 secara bersamaan dalam satu tampilan interaktif.")
+            st.info("Unggah citra satelit di atas untuk menjalankan Custom CNN dan MobileNetV2 secara bersamaan, melihat Grad-CAM, serta rekomendasi Smart Farm.")
         else:
             try:
                 pil_img = Image.open(uploaded_file)
@@ -801,7 +665,7 @@ def main():
                         agreement_text = "✅ Kedua model sepakat pada kelas yang sama."
                     else:
                         agreement_text = (
-                            f"⚖️ Perbedaan prediksi: Custom CNN memilih **{predictions[0]['predicted_class']}**, "
+                            f"⚖️ Custom CNN memilih **{predictions[0]['predicted_class']}**, "
                             f"MobileNetV2 memilih **{predictions[1]['predicted_class']}**."
                         )
                 st.html(
@@ -841,7 +705,7 @@ def main():
                         st.html(probs_html)
 
     elif section == "eval":
-        st.markdown("## 📊 Evaluasi & Perbandingan Performa Model")
+        st.markdown("### 📊 Evaluasi & Perbandingan Performa Model")
         if evaluation_summary:
             if "models" in evaluation_summary:
                 with st.container(border=True):
@@ -872,8 +736,8 @@ def main():
                             st.image(str(PLOTS_DIR / fname), use_container_width=True)
 
     elif section == "classes":
-        st.markdown("## 🌱 Eksplorasi 10 Kelas Tutupan Lahan EuroSAT")
-        st.caption("Klik salah satu tombol kelas di bawah untuk melihat kategori Smart Farm, rekomendasi pengelolaan, dan skor F1 kedua model.")
+        st.markdown("### 🌱 Eksplorasi 10 Kelas Tutupan Lahan EuroSAT")
+        st.caption("Klik salah satu kelas untuk melihat rekomendasi Smart Farm dan skor F1-Score kedua model.")
         btn_rows = [class_names[:5], class_names[5:]]
         for row in btn_rows:
             cols = st.columns(len(row))
@@ -912,7 +776,7 @@ def main():
                     st.write("Data F1 tidak tersedia.")
 
     elif section == "faq":
-        st.markdown("## ❓ Pertanyaan Umum & Metodologi")
+        st.markdown("### ❓ Pertanyaan Umum & Metodologi")
         with st.expander("1. Apa perbedaan Custom CNN dan MobileNetV2 pada proyek ini?", expanded=True):
             st.write(
                 "Custom CNN dibangun dari awal dengan 4 blok konvolusi (~652 ribu parameter) dan mencapai "
@@ -937,6 +801,8 @@ def main():
                 "dan potensi alih fungsi lahan (`Residential`, `Industrial`, `Highway`)."
             )
 
+    # 4. Feature Summary Cards & Footer at the bottom
+    st.html(BOTTOM_FEATURES_HTML)
     st.html(FOOTER_HTML)
 
 
