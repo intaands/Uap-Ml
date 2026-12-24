@@ -143,14 +143,22 @@ background: #f0fce0 !important;
 color: #111812 !important;
 box-shadow: 0 8px 18px rgba(132, 204, 22, 0.24) !important;
 }}
-div.stButton > button[kind="primary"] {{
+div.stButton > button:active {{
+transform: scale(0.97) !important;
+background: #a3e635 !important;
+border-color: #65a30d !important;
+}}
+div.stButton > button[kind="primary"],
+div.stButton > button[data-testid="stBaseButton-primary"] {{
 background: #c8f169 !important;
 color: #111812 !important;
-border: 1px solid #9fd629 !important;
+border: 1.5px solid #84cc16 !important;
+box-shadow: 0 6px 16px rgba(132, 204, 22, 0.28) !important;
 }}
-div.stButton > button[kind="primary"]:hover {{
+div.stButton > button[kind="primary"]:hover,
+div.stButton > button[data-testid="stBaseButton-primary"]:hover {{
 background: #b7ea47 !important;
-box-shadow: 0 10px 22px rgba(163, 230, 53, 0.35) !important;
+box-shadow: 0 10px 22px rgba(163, 230, 53, 0.38) !important;
 }}
 /* Compact Farm Banner */
 .farm-banner {{
@@ -552,6 +560,24 @@ def main():
         st.session_state["selected_class"] = "AnnualCrop"
     if "model_mode" not in st.session_state:
         st.session_state["model_mode"] = "Gabungan (Custom CNN + MobileNetV2)"
+    if "scroll_to_top" not in st.session_state:
+        st.session_state["scroll_to_top"] = False
+    if "toast_msg" not in st.session_state:
+        st.session_state["toast_msg"] = ""
+
+    if st.session_state["toast_msg"]:
+        st.toast(st.session_state["toast_msg"], icon="✅")
+        st.session_state["toast_msg"] = ""
+
+    if st.session_state["scroll_to_top"]:
+        st.components.v1.html(
+            """<script>
+            const mainEl = window.parent.document.querySelector('section.main') || window.parent.document.documentElement;
+            mainEl.scrollTo({top: 0, behavior: 'smooth'});
+            </script>""",
+            height=0,
+        )
+        st.session_state["scroll_to_top"] = False
 
     class_names = load_json(SAVED_MODELS_DIR / "class_names.json", DEFAULT_CLASS_NAMES)
     farm_recommendations = load_json(SAVED_MODELS_DIR / "farm_recommendations.json", {})
@@ -609,7 +635,6 @@ def main():
                 options=mode_options,
                 index=mode_options.index(st.session_state["model_mode"]),
                 horizontal=True,
-                key="model_mode_radio",
             )
             st.session_state["model_mode"] = mode_choice
         with ctrl2:
@@ -831,6 +856,8 @@ def main():
             ):
                 st.session_state["active_section"] = "predict"
                 st.session_state["model_mode"] = "Custom CNN Saja"
+                st.session_state["scroll_to_top"] = True
+                st.session_state["toast_msg"] = "Beralih ke Mode Custom CNN"
                 st.rerun()
     with f_cols[1]:
         with st.container(border=True):
@@ -844,6 +871,8 @@ def main():
             ):
                 st.session_state["active_section"] = "predict"
                 st.session_state["model_mode"] = "MobileNetV2 Saja"
+                st.session_state["scroll_to_top"] = True
+                st.session_state["toast_msg"] = "Beralih ke Mode MobileNetV2 & Grad-CAM"
                 st.rerun()
     with f_cols[2]:
         with st.container(border=True):
@@ -856,6 +885,8 @@ def main():
                 use_container_width=True,
             ):
                 st.session_state["active_section"] = "classes"
+                st.session_state["scroll_to_top"] = True
+                st.session_state["toast_msg"] = "Membuka Eksplorasi 10 Kelas Lahan"
                 st.rerun()
     with f_cols[3]:
         with st.container(border=True):
@@ -868,6 +899,8 @@ def main():
                 use_container_width=True,
             ):
                 st.session_state["active_section"] = "eval"
+                st.session_state["scroll_to_top"] = True
+                st.session_state["toast_msg"] = "Membuka Evaluasi & Grafik Performa"
                 st.rerun()
 
     st.html(FOOTER_HTML)
