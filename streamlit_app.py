@@ -550,6 +550,8 @@ def main():
         st.session_state["active_section"] = "predict"
     if "selected_class" not in st.session_state:
         st.session_state["selected_class"] = "AnnualCrop"
+    if "model_mode" not in st.session_state:
+        st.session_state["model_mode"] = "Gabungan (Custom CNN + MobileNetV2)"
 
     class_names = load_json(SAVED_MODELS_DIR / "class_names.json", DEFAULT_CLASS_NAMES)
     farm_recommendations = load_json(SAVED_MODELS_DIR / "farm_recommendations.json", {})
@@ -601,11 +603,15 @@ def main():
     if section == "predict":
         ctrl1, ctrl2 = st.columns([1.6, 1])
         with ctrl1:
+            mode_options = ["Gabungan (Custom CNN + MobileNetV2)", "Custom CNN Saja", "MobileNetV2 Saja"]
             mode_choice = st.radio(
                 "Mode Model",
-                options=["Gabungan (Custom CNN + MobileNetV2)", "Custom CNN Saja", "MobileNetV2 Saja"],
+                options=mode_options,
+                index=mode_options.index(st.session_state["model_mode"]),
                 horizontal=True,
+                key="model_mode_radio",
             )
+            st.session_state["model_mode"] = mode_choice
         with ctrl2:
             heatmap_alpha = st.slider(
                 "Intensitas Heatmap Grad-CAM",
@@ -805,8 +811,40 @@ def main():
                 "dan potensi alih fungsi lahan (`Residential`, `Industrial`, `Highway`)."
             )
 
-    # 4. Feature Summary Cards & Footer at the bottom
-    st.html(BOTTOM_FEATURES_HTML)
+    # 4. Interactive Clickable Feature Cards & Footer at the bottom
+    st.markdown("### ✨ Akses Cepat Fitur")
+    f_cols = st.columns(4)
+    with f_cols[0]:
+        with st.container(border=True):
+            st.markdown("**⚡ Custom CNN (96.96%)**")
+            st.caption("4-blok konvolusi ringan (~652K parameter) untuk inferensi cepat.")
+            if st.button("Gunakan Custom CNN ↗", key="feat_cnn", use_container_width=True):
+                st.session_state["active_section"] = "predict"
+                st.session_state["model_mode"] = "Custom CNN Saja"
+                st.rerun()
+    with f_cols[1]:
+        with st.container(border=True):
+            st.markdown("**🔍 MobileNetV2 & Grad-CAM**")
+            st.caption("Visualisasi fokus area citra secara interaktif dengan heatmap.")
+            if st.button("Gunakan MobileNetV2 ↗", key="feat_mnv2", type="primary", use_container_width=True):
+                st.session_state["active_section"] = "predict"
+                st.session_state["model_mode"] = "MobileNetV2 Saja"
+                st.rerun()
+    with f_cols[2]:
+        with st.container(border=True):
+            st.markdown("**🌱 Smart Farm Advisory**")
+            st.caption("Rekomendasi pengelolaan lahan pertanian, irigasi, dan konservasi.")
+            if st.button("Lihat 10 Kelas Lahan ↗", key="feat_farm", use_container_width=True):
+                st.session_state["active_section"] = "classes"
+                st.rerun()
+    with f_cols[3]:
+        with st.container(border=True):
+            st.markdown("**📊 Evaluasi Lengkap**")
+            st.caption("Confusion Matrix, F1-Score per kelas, dan analisis EDA EuroSAT.")
+            if st.button("Buka Evaluasi Model ↗", key="feat_eval", use_container_width=True):
+                st.session_state["active_section"] = "eval"
+                st.rerun()
+
     st.html(FOOTER_HTML)
 
 
